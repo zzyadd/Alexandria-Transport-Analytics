@@ -1,12 +1,15 @@
 
 import requests
 import os
+from pathlib import Path
 from urllib.parse import urlparse
 
 API = "https://ckan.transport-data.org/api/3/action/package_search"
 
-OUTPUT = "/home/zyad/projects/Alexandria Public Transportation Analytics Platform/Alexandria-Transport-Analytics/data/raw"
-#os.makedirs(OUTPUT, exist_ok=True)
+OUTPUT = (
+    Path(__file__).resolve().parent.parent / "data" / "raw"
+)
+OUTPUT.mkdir(parents=True, exist_ok=True)
 
 params = {
     "fq": "groups:egy AND tags:Alexandria",
@@ -46,7 +49,7 @@ for dataset in datasets:
         if not filename:
             filename = name.replace(" ", "_") + "." + fmt
 
-        filepath = os.path.join(OUTPUT, filename)
+        filepath = OUTPUT / filename
 
         print(f"Downloading: {filename}")
 

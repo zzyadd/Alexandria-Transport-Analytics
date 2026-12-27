@@ -15,13 +15,20 @@ from sqlalchemy.engine import URL
 BASE_DIR = Path(__file__).resolve().parent.parent
 GTFS_DIR = BASE_DIR / "data" / "extracted" / "alex_gtfs" / "files"
 
+DB_PASSWORD = os.environ.get("DB_PASSWORD")
+
+if not DB_PASSWORD:
+    raise RuntimeError(
+        "DB_PASSWORD is not set. Export it before running this script."
+    )
+
 DB_URL = URL.create(
     drivername="postgresql+psycopg",
-    username="postgres",
-    password=os.environ["DB_PASSWORD"],
-    host="172.24.224.1",
-    port=5432,
-    database="alexandria_transport",
+    username=os.environ.get("DB_USER", "postgres"),
+    password=DB_PASSWORD,
+    host=os.environ.get("DB_HOST", "172.24.224.1"),
+    port=int(os.environ.get("DB_PORT", "5432")),
+    database=os.environ.get("DB_NAME", "alexandria_transport"),
 )
 
 engine = create_engine(DB_URL)

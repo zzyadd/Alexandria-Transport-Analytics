@@ -17,10 +17,19 @@ SET observed_date_key =
 WHERE observed_at IS NOT NULL
   AND observed_date_key IS NULL;
 
-ALTER TABLE warehouse.fact_observed_frequency
-ADD CONSTRAINT fk_observed_frequency_date
-FOREIGN KEY (observed_date_key)
-REFERENCES warehouse.dim_date(date_key);
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'fk_observed_frequency_date'
+    ) THEN
+        ALTER TABLE warehouse.fact_observed_frequency
+        ADD CONSTRAINT fk_observed_frequency_date
+        FOREIGN KEY (observed_date_key)
+        REFERENCES warehouse.dim_date(date_key);
+    END IF;
+END $$;
 
 CREATE INDEX IF NOT EXISTS idx_fact_observed_date_key
 ON warehouse.fact_observed_frequency(observed_date_key);

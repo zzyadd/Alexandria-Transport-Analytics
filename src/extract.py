@@ -3,13 +3,13 @@ from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 
 # Project root
-BASE_DIR = Path.cwd()
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Downloaded ZIP files
-RAW_DIR = BASE_DIR / "Alexandria-Transport-Analytics" / "data" / "raw"
+RAW_DIR = BASE_DIR / "data" / "raw"
 
 # Extracted files destination
-EXTRACT_DIR = BASE_DIR / "Alexandria-Transport-Analytics" / "data" / "extracted"
+EXTRACT_DIR = BASE_DIR / "data" / "extracted"
 
 EXTRACT_DIR.mkdir(parents=True, exist_ok=True)
 

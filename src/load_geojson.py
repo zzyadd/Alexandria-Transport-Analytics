@@ -23,11 +23,11 @@ if not DB_PASSWORD:
 
 DATABASE_URL = URL.create(
     drivername="postgresql+psycopg",
-    username="postgres",
+    username=os.environ.get("DB_USER", "postgres"),
     password=DB_PASSWORD,
-    host="172.24.224.1",
-    port=5432,
-    database="alexandria_transport",
+    host=os.environ.get("DB_HOST", "172.24.224.1"),
+    port=int(os.environ.get("DB_PORT", "5432")),
+    database=os.environ.get("DB_NAME", "alexandria_transport"),
 )
 
 engine = create_engine(DATABASE_URL)
