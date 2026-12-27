@@ -8,12 +8,16 @@ from utils.queries import (
     ROUTE_DIRECTION_STOPS_QUERY,
     ROUTE_DIRECTION_SHAPES_QUERY,
 )
+from utils.i18n import setup_language, install_translations
 
 st.set_page_config(
     page_title="Route Analysis",
     page_icon="📊",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("📊 Route Analysis")
 st.caption(
@@ -234,18 +238,22 @@ try:
     st.divider()
     st.subheader("Analysis Notes")
 
-    st.info(
-        """
+    if st.session_state.get("language") == "Arabic":
+        st.info("""
+        - معرّفات الاتجاهات مأخوذة من بيانات GTFS.
+        - يتم تحديد موقعي البداية والنهاية من ترتيب المواقف.
+        - متوسط طول المسار يمثل متوسط أطوال الأشكال الهندسية المتاحة، وليس بالضرورة المسافة التشغيلية التي تقطعها كل مركبة.
+        - أعداد المواقف محسوبة من معرّفات المواقف الفريدة.
+        - تمثل هذه البيانات خدمة تاريخية من ٢٠٢٣–٢٠٢٤ وليست معلومات تشغيلية مباشرة.
+        """)
+    else:
+        st.info("""
         - Direction IDs are identifiers from the GTFS dataset.
         - Starting and ending stops are derived from stop_sequence.
-        - Average shape length represents the average length of the
-          available geometries, not necessarily the operational
-          distance travelled by every vehicle.
+        - Average shape length represents the average length of the available geometries, not necessarily the operational distance travelled by every vehicle.
         - Stop counts are based on distinct stop IDs.
-        - This dataset represents historical service information
-          from 2023–2024, not live transportation operations.
-        """
-    )
+        - This dataset represents historical service information from 2023–2024, not live transportation operations.
+        """)
 
 except Exception as error:
     st.error(f"Unable to load route analysis: {error}")

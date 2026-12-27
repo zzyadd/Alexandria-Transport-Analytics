@@ -4459,10 +4459,10 @@
           {
             "color": {
               "solid": {
-                "color": "#FAFAFA"
+                "color": "#F7FAFC"
               }
             },
-            "transparency": 14
+            "transparency": 0
           }
         ]
       }

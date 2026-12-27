@@ -5,6 +5,7 @@ from folium.plugins import MarkerCluster
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from utils.i18n import setup_language, install_translations, t
 from streamlit_folium import st_folium
 
 from utils.database import read_sql
@@ -20,6 +21,9 @@ st.set_page_config(
     page_icon="📍",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("📍 Transportation Coverage Analysis")
 st.caption(
@@ -105,7 +109,7 @@ kpi_2.metric("Occupied 1 km Cells", f"{occupied_cells:,}")
 kpi_3.metric("Average Stops / Cell", f"{avg_stops:.2f}")
 kpi_4.metric("Maximum Stops / Cell", f"{max_stops:,}")
 
-sec_1, sec_2 = st.columns(2)
+sec_1, sec_2 = st.columns(2, gap="large")
 sec_1.metric("Low-Density Cells (≤ 2 stops)", f"{low_density:,}")
 sec_2.metric("Combined 500 m Buffer Area", f"{coverage_area:,.2f} km²")
 
@@ -196,7 +200,7 @@ grid_geojson = {
 }
 
 grid_layer = folium.FeatureGroup(
-    name="Stop Density Grid (1 km)",
+    name=t("Stop Density Grid (1 km)"),
     show=True,
 )
 
@@ -219,7 +223,7 @@ grid_layer.add_to(coverage_map)
 # 500 m buffer layer
 if has_buffer_geom:
     buffer_layer = folium.FeatureGroup(
-        name="500 m Proximity Coverage",
+        name=t("500 m Proximity Coverage"),
         show=False,
     )
     buffer_geometry = json.loads(buffer.iloc[0]["geometry"])
@@ -237,7 +241,7 @@ if has_buffer_geom:
 
 # Clustered individual stops layer
 stop_layer = folium.FeatureGroup(
-    name="Individual Stops (Clustered)",
+    name=t("Individual Stops (Clustered)"),
     show=False,
 )
 marker_cluster = MarkerCluster().add_to(stop_layer)
@@ -278,40 +282,62 @@ st.divider()
 # --------------------------------------------------
 st.subheader("Coverage Insights")
 
-obs_left, obs_right = st.columns(2)
+obs_left, obs_right = st.columns(2, gap="large")
 
 with obs_left:
-    st.markdown("**Density observations**")
-    st.write(
-        f"""
+    if st.session_state.get("language") == "Arabic":
+        st.markdown("**ملاحظات الكثافة**")
+        st.write(f"""
+- تحتوي الشبكة على **{total_stops:,} موقفاً**.
+- تشغل المواقف **{occupied_cells:,} خلية شبكية** طول ضلعها كيلومتر واحد.
+- متوسط الكثافة **{avg_stops:.2f} موقف لكل خلية مشغولة**.
+- أعلى كثافة مرصودة هي **{max_stops:,} موقفاً في خلية واحدة**.
+        """)
+    else:
+        st.markdown("**Density observations**")
+        st.write(f"""
 - The network contains **{total_stops:,} stops**.
 - Stops occupy **{occupied_cells:,} one-kilometer grid cells**.
 - Average density is **{avg_stops:.2f} stops per occupied cell**.
 - Highest observed density is **{max_stops:,} stops in a single cell**.
-        """
-    )
+        """)
 
 with obs_right:
-    st.markdown("**Spatial proximity observations**")
-    st.write(
-        f"""
+    if st.session_state.get("language") == "Arabic":
+        st.markdown("**ملاحظات القرب المكاني**")
+        st.write(f"""
+- تغطي نطاقات ٥٠٠ متر حول المواقف مساحة تقارب **{coverage_area:,.2f} كم²**.
+- تحتوي **{low_density:,} خلية مشغولة** على موقفين أو أقل.
+        """)
+    else:
+        st.markdown("**Spatial proximity observations**")
+        st.write(f"""
 - Combined 500 m stop buffers cover approximately **{coverage_area:,.2f} km²**.
 - **{low_density:,} occupied cells** contain two stops or fewer.
-        """
-    )
+        """)
 
-st.info(
-    """
+if st.session_state.get("language") == "Arabic":
+    st.info("""
+    **ملاحظات التفسير والمنهجية**
+
+    - **نظام الإحداثيات:** الإحداثيات الأصلية EPSG:4326؛ وحسابات المسافة والمساحة باستخدام EPSG:32635 (منطقة UTM 35N).
+    - تم استبعاد الخلايا التي لا تحتوي على مواقف من إحصاءات الكثافة.
+    - الخلايا منخفضة الكثافة ليست بالضرورة مناطق محرومة من الخدمة.
+    - تمثل نطاقات ٥٠٠ متر قرباً بخط مستقيم، وليس مسافة مشي أو زمن رحلة عبر شبكة الطرق.
+    - مساحة اتحاد النطاقات ليست نسبة من إجمالي مساحة الإسكندرية أو حدودها الرسمية.
+    - تعكس البيانات خدمة GTFS تاريخية من ٢٠٢٣–٢٠٢٤ وليست تشغيلًا مباشراً.
+    """)
+else:
+    st.info("""
     **Interpretation & methodology notes**
 
-- **CRS:** Source coordinates in EPSG:4326; distance and area calculations in EPSG:32635 (UTM Zone 35N).
-- Grid cells with zero stops are excluded from density statistics.
-- Low-density cells are not necessarily underserved areas.
-- 500 m buffers represent straight-line proximity, not walking distance or network travel time.
-- Buffer union area is not a percentage of Alexandria's total or official boundary area.
-- Dataset reflects historical GTFS data (2023–2024), not live operations.
-    """
-)
+    - **CRS:** Source coordinates in EPSG:4326; distance and area calculations in EPSG:32635 (UTM Zone 35N).
+    - Grid cells with zero stops are excluded from density statistics.
+    - Low-density cells are not necessarily underserved areas.
+    - 500 m buffers represent straight-line proximity, not walking distance or network travel time.
+    - Buffer union area is not a percentage of Alexandria's total or official boundary area.
+    - Dataset reflects historical GTFS data (2023–2024), not live operations.
+    """)
 
 with st.expander("View Grid-Level Data"):
     display_grid = (

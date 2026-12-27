@@ -13,6 +13,7 @@ from utils.queries import (
     ROUTE_STOPS_QUERY,
     TERMINALS_QUERY,
 )
+from utils.i18n import setup_language, install_translations, t
 
 
 st.set_page_config(
@@ -20,6 +21,9 @@ st.set_page_config(
     page_icon="🗺️",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("🗺️ Alexandria Transport Network")
 st.caption("Explore historical routes, stops, and bus terminals.")
@@ -126,7 +130,7 @@ try:
 
     # Draw route geometries
     route_layer = folium.FeatureGroup(
-        name="Route geometry",
+        name=t("Route geometry"),
         show=True,
     )
 
@@ -150,7 +154,7 @@ try:
 
     # Draw stops in sequence order
     stops_layer = folium.FeatureGroup(
-        name="Route stops",
+        name=t("Route stops"),
         show=True,
     )
 
@@ -175,7 +179,7 @@ try:
 
     # Draw terminal polygons
     terminals_layer = folium.FeatureGroup(
-        name="Bus terminals",
+        name=t("Bus terminals"),
         show=False,
     )
 

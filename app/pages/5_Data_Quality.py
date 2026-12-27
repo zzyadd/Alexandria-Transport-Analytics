@@ -1,5 +1,6 @@
 
 import streamlit as st
+from utils.i18n import setup_language, install_translations
 import plotly.express as px
 
 from utils.database import read_sql
@@ -19,6 +20,9 @@ st.set_page_config(
     page_icon="🛡️",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("🛡️ Data Quality & Validation")
 st.caption("Database integrity and validation | Historical dataset 2023–2024")

@@ -1,6 +1,7 @@
 
 import folium
 import streamlit as st
+from utils.i18n import setup_language, install_translations
 import plotly.express as px
 
 from streamlit_folium import st_folium
@@ -12,6 +13,9 @@ st.set_page_config(
     page_icon="🔗",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("🔗 Network Hubs Analysis")
 st.caption(
@@ -191,20 +195,26 @@ try:
 
     st.subheader("Key Finding")
 
-    st.info(
-        f"""
-        The most connected stop in the displayed Top 30 is
-        **{top_hub['stop_name']}**.
+    if st.session_state.get("language") == "Arabic":
+        st.info(f"""
+        أكثر موقف اتصالاً ضمن أفضل ٣٠ موقفاً هو **{top_hub['stop_name']}**.
+
+        - معرّف الموقف: {top_hub['stop_id']}
+        - الخطوط المتصلة: {top_hub['route_count']}
+        - الرحلات المرتبطة: {top_hub['trip_count']}
+
+        يقيس اتصال الشبكة عدد خطوط GTFS الفريدة التي تخدم الموقف، ولا يقيس مباشرة حجم الطلب أو عمليات انتقال الركاب الفعلية.
+        """)
+    else:
+        st.info(f"""
+        The most connected stop in the displayed Top 30 is **{top_hub['stop_name']}**.
 
         - Stop ID: {top_hub['stop_id']}
         - Connected Routes: {top_hub['route_count']}
         - Associated Trips: {top_hub['trip_count']}
 
-        Route connectivity measures how many distinct GTFS
-        routes serve a stop. It does not directly measure
-        passenger demand or actual passenger transfers.
-        """
-    )
+        Route connectivity measures how many distinct GTFS routes serve a stop. It does not directly measure passenger demand or actual passenger transfers.
+        """)
 
 except Exception as error:
     st.error(f"Unable to load network hub analysis: {error}")

@@ -1,5 +1,6 @@
 
 import os
+from typing import Any
 from pathlib import Path
 
 import pandas as pd
@@ -21,18 +22,28 @@ def get_engine():
             "DB_PASSWORD environment variable is not set."
         )
 
+    host = os.environ.get("DB_HOST", "172.24.224.1")
+    port = int(os.environ.get("DB_PORT", "5432"))
+    database = os.environ.get("DB_NAME", "alexandria_transport")
+
     connection_url = URL.create(
         drivername="postgresql+psycopg2",
         username=os.environ.get("DB_USER", "postgres"),
         password=password,
-        host=os.environ.get("DB_HOST", "172.24.224.1"),
-        port=int(os.environ.get("DB_PORT", "5432")),
-        database=os.environ.get("DB_NAME", "alexandria_transport"),
+        host=host,
+        port=port,
+        database=database,
     )
 
     return create_engine(
         connection_url,
         pool_pre_ping=True,
+        pool_recycle=1800,
+        pool_timeout=10,
+        connect_args={
+            "connect_timeout": int(os.environ.get("DB_CONNECT_TIMEOUT", "8")),
+            "application_name": "alexandria_transport_streamlit",
+        },
     )
 
 
@@ -48,7 +59,7 @@ def test_connection():
         return result.fetchone()
 
 
-def read_sql(query, params=None):
+def read_sql(query: str, params: dict[str, Any] | None = None):
 
     engine = get_engine()
 

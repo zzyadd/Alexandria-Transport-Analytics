@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+from utils.i18n import setup_language, install_translations
 
 from utils.database import read_sql
 from utils.queries import (
@@ -13,6 +14,9 @@ st.set_page_config(
     page_icon="🔁",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("🔁 Service Redundancy Analysis")
 st.caption(

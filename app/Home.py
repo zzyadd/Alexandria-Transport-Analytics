@@ -3,12 +3,16 @@ import streamlit as st
 
 from utils.database import test_connection, read_sql
 from utils.queries import OVERVIEW_QUERY
+from utils.i18n import setup_language, install_translations
 
 st.set_page_config(
     page_title="Alexandria Transport Analytics",
     page_icon="🚌",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("🚌 Alexandria Public Transport Analytics")
 

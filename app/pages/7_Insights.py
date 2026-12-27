@@ -3,6 +3,7 @@ import json
 import folium
 import pandas as pd
 import streamlit as st
+from utils.i18n import setup_language, install_translations, t
 import plotly.express as px
 from streamlit_folium import st_folium
 
@@ -24,6 +25,9 @@ st.set_page_config(
     page_icon="📌",
     layout="wide",
 )
+
+install_translations()
+setup_language()
 
 st.title("📌 Insights & Findings")
 st.caption(
@@ -169,7 +173,7 @@ try:
 
     # --- Layer: terminals ---
     terminals_layer = folium.FeatureGroup(
-        name="Bus terminals",
+        name=t("Bus terminals"),
         show=False,
     )
     for _, terminal in terminals.iterrows():
@@ -258,7 +262,7 @@ try:
 
     st.subheader("All Findings")
 
-    findings = [
+    findings_en = [
         (
             "1. Network scale",
             f"{int(overview['total_routes'])} routes, "
@@ -304,15 +308,24 @@ try:
         ),
     ]
 
+    findings_ar = [
+        ("١. حجم الشبكة", f"{int(overview['total_routes'])} خطاً، و{int(overview['total_stops'])} موقفاً، و{int(overview['total_trips'])} رحلة، و{int(overview['total_terminals'])} محطة نهائية — شبكة متوسطة الحجم تجمع بين النقل الرسمي وغير الرسمي."),
+        ("٢. تداخل كبير في المحاور", f"{highly} من أصل {int(bands['routes'].sum())} خطاً ({highly / int(bands['routes'].sum()) * 100:.0f}٪) تشترك في ٨٠٪ أو أكثر من مواقفها مع خطوط أخرى؛ و٥٩ خطاً تشترك في جميع مواقفها. أكثر زوج متداخل هو Microbus ↔ Minibus 25 بعدد ٨٢ موقفاً مشتركاً."),
+        ("٣. تركز الاتصال في مواقف محددة", f"{multi_route_stops} من أصل {len(stops_all)} موقفاً ({multi_route_stops / len(stops_all) * 100:.0f}٪) تخدمها أكثر من خط؛ وأكثر موقف ازدحاماً تخدمه {int(stops_all['route_count'].max())} خطوط. النقاط الكحلية على الخريطة تمثل المحاور."),
+        ("٤. التغطية المكانية غير متساوية", f"تحتوي شبكة الكيلومتر المربع على {int(coverage['occupied_cells'])} خلية مشغولة، بمتوسط {coverage['avg_stops_per_cell']} موقفاً لكل خلية، وبحد أقصى {int(coverage['max_stops_per_cell'])} مواقف في خلية واحدة — الكثافة مركزة وليست موزعة بالتساوي."),
+        ("٥. بيانات التردد عينة صغيرة ومؤرخة", "تم تسجيل ١٢١ ملاحظة ميدانية خلال ٥–١٥ ديسمبر ٢٠٢٢ مع مطابقة احتمالية للخطوط (٨٦ فريدة / ١٦ متعددة / ١٩ غير مطابقة). تصلح للفحص الموضعي، وليس لتحليل الاتجاهات الزمنية."),
+        ("٦. جودة البيانات جيدة لكنها غير مكتملة", "يوجد ٤٤١ موقفاً في GTFS مقابل ٤٤٠ في GeoJSON؛ تم ربط ٤٣١ موقفاً (٤١٩ ربطاً دقيقاً و١٢ تقريبياً)، بينما لا يزال ١٠ مواقف بحاجة إلى مراجعة."),
+    ]
+
+    findings = findings_ar if st.session_state.get("language") == "Arabic" else findings_en
+
     for title, body in findings:
         st.markdown(f"**{title}** — {body}")
 
-    st.info(
-        "**Limitations:** historical snapshot (2023–2024), no "
-        "ridership or population data, redundancy measured at stop "
-        "level (ignores direction/schedule/fares). Full detail in "
-        "`docs/FINDINGS.md`."
-    )
+    if st.session_state.get("language") == "Arabic":
+        st.info("**القيود:** لقطة تاريخية للبيانات (٢٠٢٣–٢٠٢٤)، ولا تتضمن بيانات للركاب أو السكان. تم قياس التكرار على مستوى الموقف فقط، مع تجاهل الاتجاه والجدول والتعرفة. التفاصيل الكاملة في `docs/FINDINGS.md`.")
+    else:
+        st.info("**Limitations:** historical snapshot (2023–2024), no ridership or population data, redundancy measured at stop level (ignores direction/schedule/fares). Full detail in `docs/FINDINGS.md`.")
 
 except Exception as exc:
     st.error(f"Failed to load insights: {exc}")
