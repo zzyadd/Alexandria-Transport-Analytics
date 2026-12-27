@@ -1,0 +1,6 @@
+agency_id,agency_name,agency_url,agency_timezone
+P_B_8,Paratransit 8 Seater Suzuki Chevrolet or DMF (Blue Licenseplates),http://transportforcairo.com/,Africa/Cairo
+P_O_14,Paratransit 14 Seater Microbus (Orange Licenseplates),http://transportforcairo.com/,Africa/Cairo
+COOP,Cooperative paratransit 29 Seater (Grey Licenseplates),http://transportforcairo.com/,Africa/Cairo
+Minibus,NA,http://transportforcairo.com/,Africa/Cairo
+Bus,NA,http://transportforcairo.com/,Africa/Cairo
