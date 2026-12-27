@@ -230,7 +230,7 @@ try:
                     "stop_name",
                 ]
             ].sort_values("stop_sequence"),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -246,7 +246,7 @@ try:
                     "length_km",
                 ]
             ],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

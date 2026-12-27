@@ -98,7 +98,7 @@ fig.update_layout(
     yaxis_title="",
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.dataframe(
     datasets.rename(
@@ -107,7 +107,7 @@ st.dataframe(
             "record_count": "Records",
         }
     ),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 
@@ -140,7 +140,7 @@ st.dataframe(
             "unmatched_records": "Unmatched Records",
         }
     ),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 
@@ -167,7 +167,7 @@ st.dataframe(
             "duplicate_groups": "Duplicate Groups",
         }
     ),
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 
@@ -192,7 +192,7 @@ spatial_display = spatial.rename(
 
 st.dataframe(
     spatial_display,
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 
@@ -266,7 +266,7 @@ st.subheader("Mapping Methods and Confidence")
 
 st.dataframe(
     mapping_methods,
-    use_container_width=True,
+    width="stretch",
     hide_index=True,
 )
 
@@ -282,7 +282,7 @@ else:
 
     st.dataframe(
         reused_geo,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -297,7 +297,7 @@ else:
 
     st.dataframe(
         unmapped_stops,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

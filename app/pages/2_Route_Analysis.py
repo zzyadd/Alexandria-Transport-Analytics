@@ -124,7 +124,7 @@ try:
 
     st.dataframe(
         comparison,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -200,7 +200,7 @@ try:
                     "stop_name": "Stop Name",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -223,7 +223,7 @@ try:
                     "length_km": "Length (km)",
                 }
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 

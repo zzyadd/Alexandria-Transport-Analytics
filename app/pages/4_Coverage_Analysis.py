@@ -146,7 +146,7 @@ fig.update_layout(
 )
 fig.update_traces(textposition="outside")
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.divider()
 
@@ -265,7 +265,7 @@ coverage_map.fit_bounds([
 
 st_folium(
     coverage_map,
-    use_container_width=True,
+    width="stretch",
     height=650,
     returned_objects=[],
 )
@@ -329,6 +329,6 @@ with st.expander("View Grid-Level Data"):
 
     st.dataframe(
         display_grid,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
