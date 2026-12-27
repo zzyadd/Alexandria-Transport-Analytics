@@ -1,10 +1,14 @@
 
 import os
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 
 @st.cache_resource

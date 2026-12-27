@@ -1,6 +1,11 @@
 
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 DB_USER = os.environ.get("DB_USER", "postgres")
 DB_PASSWORD = os.environ.get("DB_PASSWORD")

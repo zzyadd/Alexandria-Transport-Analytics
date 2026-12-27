@@ -96,15 +96,17 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Configure the database connection via environment variables
-(see `.env.example`):
+Configure the database connection in a `.env` file at the repo root
+(it is gitignored — copy `.env.example` and fill in your values):
 
 ```bash
-export DB_PASSWORD=your_password
-# Optional overrides:
-# export DB_HOST=172.24.224.1 DB_PORT=5432
-# export DB_USER=postgres DB_NAME=alexandria_transport
+cp .env.example .env
+# then edit .env: DB_PASSWORD=your_password
+# Optional overrides: DB_USER, DB_HOST, DB_PORT, DB_NAME
 ```
+
+All scripts and the Streamlit app load `.env` automatically via
+`python-dotenv`; real environment variables still take precedence.
 
 Create the database and enable PostGIS, then run the SQL scripts
 in numeric order (`sql/01` → `sql/19`).

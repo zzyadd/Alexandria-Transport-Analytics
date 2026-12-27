@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from datetime import datetime
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 
@@ -13,6 +14,8 @@ from sqlalchemy.engine import URL
 # =========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
 GTFS_DIR = BASE_DIR / "data" / "extracted" / "alex_gtfs" / "files"
 
 DB_PASSWORD = os.environ.get("DB_PASSWORD")
