@@ -135,7 +135,7 @@
         ],
         "subTitle": [
           {
-            "show": true,
+            "show": false,
             "fontSize": 12
           }
         ],

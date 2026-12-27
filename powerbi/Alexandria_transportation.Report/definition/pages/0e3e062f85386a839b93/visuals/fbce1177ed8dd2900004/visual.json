@@ -130,7 +130,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                "Value": "'Dropdown'"
                 }
               }
             }
