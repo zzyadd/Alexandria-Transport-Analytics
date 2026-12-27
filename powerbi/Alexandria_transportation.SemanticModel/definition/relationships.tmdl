@@ -98,3 +98,32 @@ relationship 2839c93b-4931-4683-876e-9a726e4a128b
 	fromColumn: vw_pbi_fact_observed_frequency.finished_at
 	toColumn: LocalDateTable_dfcfcdff-7e9f-4b36-bcfa-5f8d51fd5d7f.Date
 
+
+relationship 2432e33f-3a1f-4f0a-8026-a673f5dc6e44
+	fromColumn: v_route_analysis.route_key
+	toColumn: dim_route.route_key
+
+relationship f1751c21-c8c7-420a-8bc6-be593fae94e8
+	fromColumn: vw_pbi_fact_observed_frequency.route_key
+	toColumn: dim_route.route_key
+
+relationship f8ecff20-b509-4040-bfeb-e3bfe8665a53
+	fromColumn: vw_pbi_fact_observed_frequency.observed_date_key
+	toColumn: dim_date.date_key
+
+relationship 02527fbc-d1c8-4b8f-9fa0-98ee336991ed
+	fromColumn: vw_pbi_fact_route_shape.route_key
+	toColumn: dim_route.route_key
+
+relationship 64d8260f-72bc-4b0a-8d8d-a31c417efc82
+	fromColumn: vw_pbi_dim_stop.stop_key
+	toColumn: dim_stop.stop_key
+
+relationship 8ae290c3-14bf-45ae-91b1-3c8cb4b161ab
+	fromColumn: vw_pbi_dim_terminal.terminal_key
+	toColumn: dim_terminal.terminal_key
+
+relationship 5b60a127-cd48-4f75-b465-ae708fa5c5ce
+	fromColumn: v_stop_analysis.stop_key
+	toColumn: dim_stop.stop_key
+

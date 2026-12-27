@@ -6,7 +6,7 @@
     "y": 110,
     "z": 1,
     "height": 580,
-    "width": 1620,
+    "width": 1900,
     "tabOrder": 1
   },
   "visual": {
@@ -222,7 +222,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111827'"
+                      "Value": "'#102A43'"
                     }
                   }
                 }

@@ -1,57 +1,62 @@
 {
   "name": "Fluent2-CY26SU10",
   "dataColors": [
-    "#2563EB",
-    "#0D9488",
-    "#D97706",
-    "#7C3AED",
-    "#E11D48",
-    "#0891B2",
-    "#65A30D",
-    "#EA580C",
-    "#4F46E5",
-    "#475569"
+    "#22A6A1",
+    "#176B87",
+    "#F4B942",
+    "#24966D",
+    "#E59B32",
+    "#102A43",
+    "#4C9E99",
+    "#2E7D8C",
+    "#D9A441",
+    "#1B7A55",
+    "#8FB8C9",
+    "#5B97AD",
+    "#C98F2E",
+    "#3A6E52",
+    "#B5711F"
   ],
-  "foreground": "#1F2937",
-  "foregroundNeutralSecondary": "#4B5563",
-  "foregroundNeutralTertiary": "#9CA3AF",
-  "foregroundNeutralLight": "#D1D5DB",
+  "foreground": "#102A43",
+  "foregroundNeutralSecondary": "#3D5A70",
+  "foregroundNeutralTertiary": "#7A93A5",
+  "foregroundNeutralLight": "#C3D0D9",
   "background": "#FFFFFF",
-  "backgroundLight": "#F9FAFB",
-  "backgroundNeutral": "#F3F4F6",
-  "backgroundDark": "#E5E7EB",
-  "tableAccent": "#2563EB",
-  "shapeStroke": "#E5E7EB",
-  "disabledText": "#9CA3AF",
-  "good": "#16A34A",
-  "neutral": "#6B7280",
-  "bad": "#DC2626",
-  "maximum": "#2563EB",
-  "center": "#9CA3AF",
-  "minimum": "#E5E7EB",
-  "null": "#F3F4F6",
-  "hyperlink": "#1D4ED8",
-  "visitedHyperlink": "#6D28D9",
+  "backgroundLight": "#F8FAFB",
+  "backgroundNeutral": "#F3F6F9",
+  "backgroundDark": "#E3EAF0",
+  "tableAccent": "#176B87",
+  "shapeStroke": "#D8E0E6",
+  "disabledText": "#9FB3C1",
+  "good": "#24966D",
+  "neutral": "#7A93A5",
+  "bad": "#D64550",
+  "maximum": "#102A43",
+  "center": "#F3F6F9",
+  "minimum": "#FFFFFF",
+  "null": "#F3F6F9",
+  "hyperlink": "#176B87",
+  "visitedHyperlink": "#102A43",
   "textClasses": {
     "callout": {
       "fontSize": 28,
       "fontFace": "Segoe UI Semibold",
-      "color": "#111827"
+      "color": "#102A43"
     },
     "title": {
       "fontSize": 14,
       "fontFace": "Segoe UI Semibold",
-      "color": "#111827"
+      "color": "#102A43"
     },
     "header": {
       "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#374151"
+      "color": "#3D5A70"
     },
     "label": {
       "fontSize": 10,
       "fontFace": "Segoe UI",
-      "color": "#4B5563"
+      "color": "#3D5A70"
     }
   },
   "visualStyles": {

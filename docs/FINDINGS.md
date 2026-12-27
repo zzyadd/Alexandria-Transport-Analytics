@@ -66,3 +66,18 @@ Every finding below states what the data supports — and what it does not.
   (see `STOP_MAPPING_*` queries in `app/utils/queries.py`).
 - Match quality: `reporting.v_frequency_matching_quality`.
 - Coverage grid: `reporting.v_geographic_coverage_map`.
+
+## Power BI Model Notes
+
+- Semantic model relationships were extended so report slicers can filter visuals:
+  `v_route_analysis`, `vw_pbi_fact_route_shape`, `vw_pbi_fact_observed_frequency`,
+  `vw_pbi_dim_stop`, `vw_pbi_dim_terminal`, `v_stop_analysis` now relate to the
+  shared dimension tables (`dim_route`, `dim_stop`, `dim_terminal`, `dim_date`).
+- **Known limitation:** `vw_pbi_geographic_coverage` and `vw_pbi_route_stop_proximity`
+  are pre-aggregated grid views with no route/stop/date keys, so they cannot be
+  filtered by Agency / Route Type slicers. `v_network_overview` is a single-row
+  KPI table for the same reason. Network Overview page slicers were removed;
+  page-level filtering applies on Route Analysis, Service Frequency, and
+  Model Validation pages.
+- Observed-frequency figures reflect Dec-2022 field observations (121 records),
+  not continuous service — noted on the Service Frequency page.
