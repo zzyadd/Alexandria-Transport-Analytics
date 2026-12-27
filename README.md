@@ -62,7 +62,7 @@ Data Sources                Engineering               Storage                   
 ─────────────               ────────────              ───────                     ─────────
 CKAN portal (transport-     Python ETL                PostgreSQL + PostGIS        SQL analysis
 data.org)                   (Pandas/GeoAlchemy2)       ┌─────────────────────┐     Streamlit app
-├─ GTFS feed (ZIP)    ──►   src/download_transport.py │ gtfs      raw GTFS  │ ──►  app/ (7 pages)
+├─ GTFS feed (ZIP)    ──►   src/download_transport.py │ gtfs      raw GTFS  │ ──►  app/ (8 pages)
 ├─ Stops (GeoJSON)          src/extract.py            │ transport geo data  │     Power BI
 ├─ Bus Terminals            src/load_gtfs.py          │ analytics cleaned   │     (PBIP project,
 ├─ Processed Trips           src/load_geojson.py       ├─────────────────────┤      5 pages)
@@ -197,6 +197,7 @@ observation was linked to a route).
 | Coverage Analysis | 1 km stop-density grid, 500 m buffers |
 | Data Quality | Integrity, duplicates, spatial validity, mapping audit |
 | Service Redundancy | Corridor overlap, shared-stop %, redundancy bands |
+| Insights & Findings | Consolidated results: insight map + all findings |
 
 ### Power BI — `powerbi/`
 

@@ -538,3 +538,34 @@ SELECT
 FROM analytics.v_route_redundancy
 GROUP BY redundancy_band
 """
+
+
+ALL_STOPS_CONNECTIVITY_QUERY = """
+SELECT
+    stop_id,
+    stop_name,
+    route_count,
+    trip_count,
+    ST_Y(geom) AS latitude,
+    ST_X(geom) AS longitude
+FROM analytics.v_network_hubs
+ORDER BY route_count DESC
+"""
+
+
+ROUTE_SHAPES_BY_REDUNDANCY_QUERY = """
+SELECT
+    s.route_id,
+    s.route_short_name,
+    s.direction_id,
+    s.shape_id,
+    s.trip_count,
+    s.length_km,
+    r.redundancy_band,
+    r.pct_shared_stops,
+    ST_AsGeoJSON(s.geom) AS geometry
+FROM analytics.v_route_shapes s
+JOIN analytics.v_route_redundancy r
+    ON s.route_id = r.route_id
+ORDER BY r.pct_shared_stops DESC
+"""
