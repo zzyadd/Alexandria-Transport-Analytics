@@ -1,17 +1,20 @@
 # Alexandria Public Transportation Analytics Platform
 
-A end-to-end data analytics platform that transforms raw, fragmented
+An end-to-end data analytics platform that transforms raw, fragmented
 public-transportation data for Alexandria, Egypt — GTFS feeds and GeoJSON
 datasets — into a validated PostgreSQL/PostGIS database, a dimensional
-warehouse, an interactive Streamlit dashboard, and Power BI reporting views.
+warehouse, an interactive Streamlit dashboard, and a Power BI reporting
+product.
 
-The goal is not just to count routes and stops, but to understand the
-network itself: which stops are hubs, how routes are distributed
-geographically, where coverage is thin, and how scheduled vs. observed
-service frequencies differ.
+The goal is not just to count routes and stops, but to answer real
+planning questions about the network itself: how large it is, where it
+covers, which stops act as hubs, how routes differ in length and
+connectivity, and how scheduled vs. observed service frequencies compare.
 
 ## Table of Contents
 
+- [Project Objectives](#project-objectives)
+- [Business Questions & Answers](#business-questions--answers)
 - [Architecture](#architecture)
 - [Data Sources](#data-sources)
 - [Repository Structure](#repository-structure)
@@ -19,9 +22,37 @@ service frequencies differ.
 - [Pipeline](#pipeline)
 - [Database Schemas](#database-schemas)
 - [Analytics & Dashboards](#analytics--dashboards)
+- [Design System](#design-system)
 - [Key Findings](#key-findings)
 - [Data Limitations](#data-limitations)
 - [Documentation](#documentation)
+
+## Project Objectives
+
+1. **Ingest** real transport data from the official Egyptian CKAN portal
+   (GTFS + GeoJSON) with a reproducible Python pipeline.
+2. **Store** it in PostgreSQL + PostGIS with proper schemas, constraints,
+   and spatial indexes.
+3. **Model** it as a star-schema warehouse (dimensions + facts) so
+   analytics run on clean, keyed data — not raw CSVs.
+4. **Analyze** distribution of stops, routes, terminals, and frequencies
+   with SQL views that encode the business questions.
+5. **Visualize** results in two products: an interactive Streamlit
+   dashboard and a Power BI report with a consistent design system.
+6. **Document** decisions, findings, and limitations honestly — including
+   what the data *cannot* tell us.
+
+## Business Questions & Answers
+
+| Question | Where it's answered |
+|---|---|
+| How big is the network? | KPIs everywhere: 104 routes · 441 stops · 192 trips · 58 terminals |
+| Which areas have the least coverage? | `vw_pbi_geographic_coverage` 1 km² grid + Coverage Analysis page; "routes without stops" cells flagged |
+| Which routes connect the most areas? | Route Analysis: stops/directions/length per route; `v_route_analysis` |
+| Which stops sit in high route-density areas? | `v_network_hubs`, `v_stop_analysis`; Network Hubs page; Top Connected Stops chart |
+| How do frequencies differ across routes? | `v_gtfs_frequency` vs `v_observed_frequency_daily`; Service Frequency page |
+| Where do routes pass with no recorded stops? | Coverage grid `coverage_category` = "Routes Without Stops" |
+| How reliable is observed→GTFS route matching? | `v_frequency_matching_quality`: 86 unique / 16 multiple / 19 no match |
 
 ## Architecture
 
@@ -32,8 +63,8 @@ CKAN portal (transport-     Python ETL                PostgreSQL + PostGIS      
 data.org)                   (Pandas/GeoAlchemy2)       ┌─────────────────────┐     Streamlit app
 ├─ GTFS feed (ZIP)    ──►   src/download_transport.py │ gtfs      raw GTFS  │ ──►  app/ (6 pages)
 ├─ Stops (GeoJSON)          src/extract.py            │ transport geo data  │     Power BI
-├─ Bus Terminals            src/load_gtfs.py          │ analytics cleaned   │     (reporting views)
-├─ Processed Trips           src/load_geojson.py       ├─────────────────────┤
+├─ Bus Terminals            src/load_gtfs.py          │ analytics cleaned   │     (PBIP project,
+├─ Processed Trips           src/load_geojson.py       ├─────────────────────┤      5 pages)
 └─ Bus Frequencies                                     │ warehouse star      │
                                                       │   schema (dims+facts)│
                                                       └─────────────────────┘
@@ -83,6 +114,11 @@ frequency records.
 ├── docs/                 data dictionary, findings & limitations
 ├── notebooks/            exploratory analysis
 ├── powerbi/              Power BI assets
+│   ├── Alexandria_transportation.pbip        project file (open this)
+│   ├── Alexandria_transportation.Report/      PBIR report definition (JSON)
+│   └── Alexandria_transportation.SemanticModel/  TMDL model definition
+└── Alexandria_transportation.pbix            compiled report — regenerate
+                                              via Save As from the .pbip
 └── requirements.txt
 ```
 
@@ -160,12 +196,46 @@ observation was linked to a route).
 | Coverage Analysis | 1 km stop-density grid, 500 m buffers |
 | Data Quality | Integrity, duplicates, spatial validity, mapping audit |
 
-### Power BI
+### Power BI — `powerbi/`
 
-`reporting.vw_pbi_*` views expose warehouse tables with geometry as
-WKT text (Power BI can't consume PostGIS types directly). Three report
-pages built: Network Overview, Route Analysis, Service Frequency —
-Executive Summary pending.
+The report ships as a **Power BI Project (PBIP)** — plain-text PBIR +
+TMDL files that can be diffed, reviewed, and edited directly, plus the
+compiled `.pbix` for opening in Power BI Desktop.
+
+Open `Alexandria_transportation.pbip` (or the `.pbix`) in Power BI
+Desktop. Five pages:
+
+| Page | Content |
+|---|---|
+| Executive Summary | 4 KPIs, coverage map, top connected stops & routes, key insights, data limitations |
+| Network Overview | KPIs, interactive Azure map, density & coverage breakdowns |
+| Route Analysis | Trips/connections/length per route, route comparison |
+| Service Frequency | GTFS vs observed headways, trends, match quality, data notes |
+| Model Validation | Route-stop, observed-frequency, and GTFS detail tables |
+
+The semantic model includes fact/dimension tables plus `vw_pbi_*`
+reporting views (geometry exported as WKT text, since Power BI can't
+consume PostGIS types directly). Relationships link the `vw_pbi_*`
+and `v_*` tables to shared dimensions so slicers filter visuals on
+Route Analysis, Service Frequency, and Model Validation pages.
+Known limitation: the geographic-coverage grid views are
+pre-aggregated and can't be slicer-filtered (documented in
+`docs/FINDINGS.md`).
+
+## Design System
+
+"Alexandria Mobility" tokens applied to the report theme:
+
+| Token | Value | Use |
+|---|---|---|
+| Primary Navy | `#102A43` | Titles, primary text |
+| Secondary Blue | `#176B87` | Accents, hyperlinks |
+| Accent Teal | `#22A6A1` | Primary data series |
+| Highlight Amber | `#F4B942` | Highlights, warnings-adjacent |
+| Success Green | `#24966D` | Positive metrics |
+| Background | `#F3F6F9` | Page background |
+| Card Surface | `#FFFFFF` | Visual cards |
+| Font | Segoe UI (Semibold headings) | All text |
 
 ## Key Findings
 
@@ -187,7 +257,7 @@ These are documented honestly — they bound every conclusion:
 
 1. Data is **historical**, not real-time operations.
 2. Observed frequencies: only **121 records**, spanning
-   **5–15 Dec 2022**.
+   **5–15 Dec 2022**, collected in 45-minute field windows.
 3. No **ridership/passenger** data → demand cannot be measured.
 4. No **population/district boundaries** → coverage equity can't be
    judged definitively.
@@ -197,4 +267,4 @@ These are documented honestly — they bound every conclusion:
 ## Documentation
 
 - `docs/DATA_DICTIONARY.md` — tables, columns, grains, keys
-- `docs/FINDINGS.md` — business findings & limitations detail
+- `docs/FINDINGS.md` — business findings, limitations & model notes
