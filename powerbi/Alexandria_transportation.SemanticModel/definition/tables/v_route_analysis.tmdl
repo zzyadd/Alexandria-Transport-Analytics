@@ -1,0 +1,169 @@
+table v_route_analysis
+	lineageTag: 3bf791e2-f902-45d5-8d42-b667f7a94c0e
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f151798-8895-4db1-b793-da1e7cdd7a46
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: 97f4a4eb-5701-4d08-935d-a7a432108a1a
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_short_name
+		dataType: string
+		lineageTag: 3c32d024-7de0-4dda-a834-434b62a00c16
+		summarizeBy: none
+		sourceColumn: route_short_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_long_name
+		dataType: string
+		lineageTag: dd6cc213-eb11-44ba-987b-647dc5eb23f1
+		summarizeBy: none
+		sourceColumn: route_long_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bb4706f-f870-413d-b630-9ccd78e99907
+		summarizeBy: none
+		sourceColumn: route_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_name
+		dataType: string
+		lineageTag: 610f9a74-ade2-4d11-9cd1-fdf552f60d53
+		summarizeBy: none
+		sourceColumn: agency_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_stops
+		dataType: int64
+		formatString: 0
+		lineageTag: 67661948-e3eb-4f31-aa78-b613efba6e29
+		summarizeBy: none
+		sourceColumn: total_stops
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_directions
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d6e56f6-27ad-46dc-b1fc-86da0319c27e
+		summarizeBy: none
+		sourceColumn: total_directions
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_length_km
+		dataType: double
+		lineageTag: 5c394eb6-9699-48db-95b2-7c0a7b604dd9
+		summarizeBy: none
+		sourceColumn: avg_length_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_length_km
+		dataType: double
+		lineageTag: 48d05a6f-5d51-46ec-8113-2fe8a17e86e6
+		summarizeBy: none
+		sourceColumn: min_length_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_length_km
+		dataType: double
+		lineageTag: 03b7f1a7-ebc4-4ce2-98e4-c6e44f818d5c
+		summarizeBy: none
+		sourceColumn: max_length_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gtfs_frequency_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 29e8d374-fcda-4632-ba9f-98c49112ca36
+		summarizeBy: none
+		sourceColumn: gtfs_frequency_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column gtfs_avg_headway_secs
+		dataType: double
+		lineageTag: da9b3877-3e3f-4d05-8af2-e14f0bde89ff
+		summarizeBy: none
+		sourceColumn: gtfs_avg_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gtfs_min_headway_secs
+		dataType: int64
+		formatString: 0
+		lineageTag: 46e34569-c06d-4293-8115-1e86da0176bb
+		summarizeBy: none
+		sourceColumn: gtfs_min_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+	column gtfs_max_headway_secs
+		dataType: int64
+		formatString: 0
+		lineageTag: 395c6570-2383-4621-81ba-6ea2b7d59b91
+		summarizeBy: none
+		sourceColumn: gtfs_max_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_frequency_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a2bd59c-14a6-461b-8d00-413bc356e3d7
+		summarizeBy: none
+		sourceColumn: observed_frequency_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_observed_headway_secs
+		dataType: double
+		lineageTag: 41da1be0-3e05-4a40-b0f5-f552a15f0c67
+		summarizeBy: none
+		sourceColumn: avg_observed_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition v_route_analysis = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    v_route_analysis1 = reporting{[Name="v_route_analysis"]}[Data]
+				in
+				    v_route_analysis1
+
+	annotation PBI_ResultType = Table
+

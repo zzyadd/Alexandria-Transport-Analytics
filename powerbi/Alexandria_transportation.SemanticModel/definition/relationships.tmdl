@@ -1,0 +1,100 @@
+relationship 091feae0-1879-4b27-a154-b92e4cde15d8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: v_observed_frequency_daily.full_date
+	toColumn: LocalDateTable_d9d472b4-c084-4dbc-b63e-beb6532fd078.Date
+
+relationship AutoDetected_a568eb0c-c1ea-4f30-bbff-30a994f06853
+	fromColumn: v_gtfs_frequency.route_id
+	toColumn: v_route_analysis.route_id
+
+relationship 1da85fe5-3aff-405e-9061-10f53af93c0a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.full_date
+	toColumn: LocalDateTable_6f898a17-3e6e-4586-a9cc-90ce51dd47f3.Date
+
+relationship edf40e0d-4324-44da-85cc-af4414d439db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_service.start_date
+	toColumn: LocalDateTable_07c60ef2-6989-47f9-be92-778c15cdfac0.Date
+
+relationship 39388efb-13ed-404e-8dfc-94f1c96acb05
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_service.end_date
+	toColumn: LocalDateTable_64b5b756-3601-4532-a358-019179398d35.Date
+
+relationship d5a22419-59d9-4d4b-bda2-02699d1488b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_observed_frequency.observed_at
+	toColumn: LocalDateTable_058128b8-dde0-4c7a-bd1e-002cf4b48c3e.Date
+
+relationship 1eb8c609-b0ab-45f1-b0b5-9d5f46b10cd5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_observed_frequency.finished_at
+	toColumn: LocalDateTable_cf639037-e251-476a-aba6-b0400dcc217a.Date
+
+relationship f8d452fc-45d3-4f18-956f-18579d04a88a
+	fromColumn: dim_route.agency_key
+	toColumn: dim_agency.agency_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d2065691-360b-48b3-9644-b9d70e949982
+	fromColumn: dim_trip.route_key
+	toColumn: dim_route.route_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6fedb64c-708b-4d2c-a8a4-ad1a99fa7f2b
+	fromColumn: dim_trip.service_key
+	toColumn: dim_service.service_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d282aa1a-8480-477a-94f9-f6bd8709cd31
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_gtfs_frequency.trip_key
+	toColumn: dim_trip.trip_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship aad71fa5-cd1d-432a-8d33-5cdfea5fdaa4
+	fromColumn: fact_observed_frequency.observed_date_key
+	toColumn: dim_date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship fe86f5ef-ca00-4181-88b5-1f6197fcf748
+	fromColumn: fact_observed_frequency.route_key
+	toColumn: dim_route.route_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1c285f9f-da88-4060-8d5e-830086335e02
+	fromColumn: fact_route_shape.route_key
+	toColumn: dim_route.route_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 00e81899-9838-4c0f-827f-7f822789e976
+	fromColumn: fact_route_stop.route_key
+	toColumn: dim_route.route_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1e8aafab-10f3-4715-82fd-029b3cbaf970
+	fromColumn: fact_route_stop.stop_key
+	toColumn: dim_stop.stop_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship cff36c41-fcf2-48cc-a747-ebc5feb71d11
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_fact_observed_frequency.observed_at
+	toColumn: LocalDateTable_bfbb3cb0-0ef0-4ad2-b9db-5bfd6a51383d.Date
+
+relationship 2839c93b-4931-4683-876e-9a726e4a128b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: vw_pbi_fact_observed_frequency.finished_at
+	toColumn: LocalDateTable_dfcfcdff-7e9f-4b36-bcfa-5f8d51fd5d7f.Date
+

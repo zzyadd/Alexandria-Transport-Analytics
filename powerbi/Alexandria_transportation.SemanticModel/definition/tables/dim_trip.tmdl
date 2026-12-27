@@ -1,0 +1,75 @@
+table dim_trip
+	lineageTag: 5915dbdb-8b9d-40ef-85b5-6855fe63fcc9
+
+	column trip_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b9ee2296-a9f8-445f-84e2-5735b53529ba
+		summarizeBy: none
+		sourceColumn: trip_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_id
+		dataType: string
+		lineageTag: 4cb41c86-242e-43f1-ba40-6169e0e2eddf
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: db4bfa64-706e-4e52-9008-63c7e076f35f
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c418307d-40aa-4a3c-b1a1-6fec8dba0e34
+		summarizeBy: none
+		sourceColumn: service_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cee6178c-1bae-4ba1-b3c0-3958ab677c31
+		summarizeBy: sum
+		sourceColumn: direction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_headsign
+		dataType: string
+		lineageTag: c97eb3fb-effc-4074-bc75-ab1206259bd0
+		summarizeBy: none
+		sourceColumn: trip_headsign
+
+		annotation SummarizationSetBy = Automatic
+
+	column shape_id
+		dataType: string
+		lineageTag: ded4c892-29a4-4213-8c01-735d9e428a9b
+		summarizeBy: none
+		sourceColumn: shape_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_trip = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    dim_trip1 = warehouse{[Name="dim_trip"]}[Data]
+				in
+				    dim_trip1
+
+	annotation PBI_ResultType = Table
+

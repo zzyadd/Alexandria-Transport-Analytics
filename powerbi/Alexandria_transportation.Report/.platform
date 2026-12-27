@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Alexandria_transportation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4752b652-7c80-42ba-bf10-dda58ee95a5a"
+  }
+}

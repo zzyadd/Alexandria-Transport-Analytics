@@ -1,0 +1,77 @@
+table fact_route_shape
+	lineageTag: 7e672069-3624-40f0-aee0-4b535b86c69c
+
+	column route_shape_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 354ee9f9-2e9e-4adf-9062-622b060a8cfe
+		summarizeBy: sum
+		sourceColumn: route_shape_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b1e07836-c5e7-4340-8174-b2fd274f3d58
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 475e57e5-4f86-43d1-a446-cf872e13bc50
+		summarizeBy: sum
+		sourceColumn: direction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shape_id
+		dataType: string
+		lineageTag: 043125ab-9978-4a0b-9a75-216ce99453d9
+		summarizeBy: none
+		sourceColumn: shape_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7306ec9d-ddc6-4517-9f7d-949b2b765c6c
+		summarizeBy: sum
+		sourceColumn: trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_km
+		dataType: double
+		lineageTag: 2fd8d501-97d4-4bbe-9d72-f08813d8cbc6
+		summarizeBy: sum
+		sourceColumn: length_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geom
+		dataType: string
+		lineageTag: c36eee2f-b25c-473b-b065-8472899d95c4
+		summarizeBy: none
+		sourceColumn: geom
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_route_shape = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    fact_route_shape1 = warehouse{[Name="fact_route_shape"]}[Data]
+				in
+				    fact_route_shape1
+
+	annotation PBI_ResultType = Table
+

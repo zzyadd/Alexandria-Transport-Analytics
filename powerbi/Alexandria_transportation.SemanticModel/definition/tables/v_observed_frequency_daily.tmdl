@@ -1,0 +1,123 @@
+table v_observed_frequency_daily
+	lineageTag: ade83131-ac5d-4c47-bf82-1f32c9e6022a
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c9898348-178c-4823-bb84-10a1d82d9947
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1ec4478f-3bdf-4bbd-a782-bac44310575e
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 091feae0-1879-4b27-a154-b92e4cde15d8
+			defaultHierarchy: LocalDateTable_d9d472b4-c084-4dbc-b63e-beb6532fd078.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_name
+		dataType: string
+		lineageTag: 4dbb04f1-4c8a-4edc-a4b6-8fa6a55d7346
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: c92bb5d5-b609-4de2-ac7a-279cb1070e3b
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1cf2c24c-947b-411d-ac4f-db6fd8fab086
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 93f8458e-d749-4c83-830c-9930604c31d6
+		summarizeBy: sum
+		sourceColumn: observation_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_headway_secs
+		dataType: double
+		lineageTag: 9229365b-4dcf-4dd6-9dbb-a20472f3aed5
+		summarizeBy: sum
+		sourceColumn: avg_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_headway_minutes
+		dataType: double
+		lineageTag: 7e740d10-6b0d-44ae-9348-a4693ed1cf91
+		summarizeBy: sum
+		sourceColumn: avg_headway_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_headway_secs
+		dataType: double
+		lineageTag: 036a7cc5-6848-4a55-a983-f431d60a96dd
+		summarizeBy: sum
+		sourceColumn: min_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_headway_secs
+		dataType: double
+		lineageTag: 83c03818-4487-4728-9672-6950631b7ca5
+		summarizeBy: sum
+		sourceColumn: max_headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a9fa26c-abf8-4a35-914b-79c34054fe2f
+		summarizeBy: sum
+		sourceColumn: total_observations
+
+		annotation SummarizationSetBy = Automatic
+
+	partition v_observed_frequency_daily = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    v_observed_frequency_daily1 = reporting{[Name="v_observed_frequency_daily"]}[Data]
+				in
+				    v_observed_frequency_daily1
+
+	annotation PBI_ResultType = Table
+

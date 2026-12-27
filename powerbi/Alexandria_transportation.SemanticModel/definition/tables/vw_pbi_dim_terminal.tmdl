@@ -1,0 +1,56 @@
+table vw_pbi_dim_terminal
+	lineageTag: 02f9602d-4286-483d-b706-13b4cb9a08f7
+
+	column terminal_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fd3d942-4655-49a2-be08-7a33720e7aaa
+		summarizeBy: sum
+		sourceColumn: terminal_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_gid
+		dataType: string
+		lineageTag: 3c19b2b6-a5a8-476a-a21f-9cf35b4fac4e
+		summarizeBy: none
+		sourceColumn: terminal_gid
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_name
+		dataType: string
+		lineageTag: c17a96b3-e3f4-4c35-b66a-290660e24aab
+		summarizeBy: none
+		sourceColumn: terminal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_name_ar
+		dataType: string
+		lineageTag: 907e83b0-99f7-48be-92c8-cf8727b2af64
+		summarizeBy: none
+		sourceColumn: terminal_name_ar
+
+		annotation SummarizationSetBy = Automatic
+
+	column geom_wkt
+		dataType: string
+		lineageTag: 13307a08-5ef1-4fc4-99ba-05dc926a5944
+		summarizeBy: none
+		sourceColumn: geom_wkt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_dim_terminal = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    vw_pbi_dim_terminal1 = reporting{[Name="vw_pbi_dim_terminal"]}[Data]
+				in
+				    vw_pbi_dim_terminal1
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+table dim_terminal
+	lineageTag: 39111127-17d6-4aaf-8419-c9045b00722e
+
+	column terminal_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d1fbc59b-4a17-46ba-9f01-203c05e5cb1e
+		summarizeBy: sum
+		sourceColumn: terminal_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_gid
+		dataType: string
+		lineageTag: 2e49e12a-bda9-405d-800f-ad6f2d7272a5
+		summarizeBy: none
+		sourceColumn: terminal_gid
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_name
+		dataType: string
+		lineageTag: dd3d7693-4f2f-4d6e-9545-4700609a5f75
+		summarizeBy: none
+		sourceColumn: terminal_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column terminal_name_ar
+		dataType: string
+		lineageTag: b7ebbab5-49c8-4dae-9449-da6e66844ea1
+		summarizeBy: none
+		sourceColumn: terminal_name_ar
+
+		annotation SummarizationSetBy = Automatic
+
+	column geom
+		dataType: string
+		lineageTag: e49ae0fd-eb64-4d95-9664-3e74d51ccb36
+		summarizeBy: none
+		sourceColumn: geom
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_terminal = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    dim_terminal1 = warehouse{[Name="dim_terminal"]}[Data]
+				in
+				    dim_terminal1
+
+	annotation PBI_ResultType = Table
+

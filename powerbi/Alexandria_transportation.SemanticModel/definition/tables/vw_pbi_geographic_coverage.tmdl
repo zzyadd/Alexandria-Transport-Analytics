@@ -1,0 +1,154 @@
+table vw_pbi_geographic_coverage
+	lineageTag: 2d07ae05-5d3e-4039-a4a7-f8d1b4014ba9
+
+	measure 'Map Stops' =
+			
+			SUM('vw_pbi_geographic_coverage'[total_stops])
+		formatString: 0
+		lineageTag: 71290016-edfb-458a-ae80-ada4a5af5967
+
+	column grid_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 789148a8-94da-49fd-9895-ad9dd4a6eb8b
+		summarizeBy: sum
+		sourceColumn: grid_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column grid_x
+		dataType: int64
+		formatString: 0
+		lineageTag: ab61c1e1-6e07-4bbd-a3a9-442280bafcb5
+		summarizeBy: sum
+		sourceColumn: grid_x
+
+		annotation SummarizationSetBy = Automatic
+
+	column grid_y
+		dataType: int64
+		formatString: 0
+		lineageTag: d9bd38bd-3080-42fd-9641-e06df621e7bf
+		summarizeBy: sum
+		sourceColumn: grid_y
+
+		annotation SummarizationSetBy = Automatic
+
+	column cell_area_km2
+		dataType: double
+		lineageTag: cde317c9-30f9-4095-beda-fe5fba9f6675
+		summarizeBy: sum
+		sourceColumn: cell_area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_stops
+		dataType: int64
+		formatString: 0
+		lineageTag: b9d5aa09-f9a8-4420-8044-edea6cd6f2b0
+		summarizeBy: sum
+		sourceColumn: total_stops
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_routes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4aa5fe7e-095c-4e03-87af-7643fd9d4d3f
+		summarizeBy: sum
+		sourceColumn: total_routes
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_route_directions
+		dataType: int64
+		formatString: 0
+		lineageTag: 0853d217-edb0-4f4b-9e40-722a83ead24e
+		summarizeBy: sum
+		sourceColumn: total_route_directions
+
+		annotation SummarizationSetBy = Automatic
+
+	column stops_per_km2
+		dataType: double
+		lineageTag: 9915c052-4c50-4f9c-b16d-fa66bceb99d8
+		summarizeBy: sum
+		sourceColumn: stops_per_km2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column routes_per_km2
+		dataType: double
+		lineageTag: 279d4430-7bf1-4228-abed-02bfdaa635aa
+		summarizeBy: sum
+		sourceColumn: routes_per_km2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stop_density_category
+		dataType: string
+		lineageTag: 3ec8e117-cf5f-4631-8024-56c7b07e701b
+		summarizeBy: none
+		sourceColumn: stop_density_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column coverage_category
+		dataType: string
+		lineageTag: 100fdbee-cd8a-4f74-a474-d3e748c3c26c
+		summarizeBy: none
+		sourceColumn: coverage_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroid_lat
+		dataType: double
+		lineageTag: f43cc27f-b1a0-4db6-aaf9-31cf9ecc6e95
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: centroid_lat
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column centroid_lon
+		dataType: double
+		lineageTag: 8784f24c-dce3-4ac2-acb3-a90f899190f2
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: centroid_lon
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geom_wkt
+		dataType: string
+		lineageTag: ea83f0bb-fe0b-44a6-919a-89d302d39993
+		summarizeBy: none
+		sourceColumn: geom_wkt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_geographic_coverage = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    vw_pbi_geographic_coverage1 = reporting{[Name="vw_pbi_geographic_coverage"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(vw_pbi_geographic_coverage1,{{"total_stops", Int64.Type}, {"total_routes", Int64.Type}, {"centroid_lat", type number}, {"centroid_lon", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

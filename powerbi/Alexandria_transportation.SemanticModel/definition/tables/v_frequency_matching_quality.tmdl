@@ -1,0 +1,60 @@
+table v_frequency_matching_quality
+	lineageTag: 52d813a8-eee4-4a27-89fe-fec866b6154d
+
+	column match_status
+		dataType: string
+		lineageTag: 1ec13083-d16b-4989-9c0c-6311f088af3f
+		summarizeBy: none
+		sourceColumn: match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_count
+		dataType: int64
+		formatString: 0
+		lineageTag: fe7db00f-78cd-4bc1-970f-fadd656798c4
+		summarizeBy: sum
+		sourceColumn: record_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column linked_records
+		dataType: int64
+		formatString: 0
+		lineageTag: add485db-f1ae-429d-a772-c60d0b6027b5
+		summarizeBy: sum
+		sourceColumn: linked_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column unlinked_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 73757b64-e861-4cf4-8dc1-611eb1d4278b
+		summarizeBy: sum
+		sourceColumn: unlinked_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column percentage
+		dataType: double
+		lineageTag: 3f127c96-be72-49ca-8859-859347a2fa43
+		summarizeBy: sum
+		sourceColumn: percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition v_frequency_matching_quality = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    v_frequency_matching_quality1 = reporting{[Name="v_frequency_matching_quality"]}[Data]
+				in
+				    v_frequency_matching_quality1
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,118 @@
+table vw_pbi_route_stop_proximity
+	lineageTag: 97871973-30f4-4334-bcdb-8e526ea6d036
+
+	column grid_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 37621b02-6848-43f2-9a77-f4f8731c4062
+		summarizeBy: sum
+		sourceColumn: grid_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_routes
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f9d7015-6b7d-4c92-b5d4-b84afa4e0b7e
+		summarizeBy: sum
+		sourceColumn: total_routes
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_route_directions
+		dataType: int64
+		formatString: 0
+		lineageTag: a17d0d83-91f6-422a-8118-383a40baec84
+		summarizeBy: sum
+		sourceColumn: total_route_directions
+
+		annotation SummarizationSetBy = Automatic
+
+	column analyzed_routes
+		dataType: int64
+		formatString: 0
+		lineageTag: aed37666-7ea9-4165-b328-34247772e089
+		summarizeBy: sum
+		sourceColumn: analyzed_routes
+
+		annotation SummarizationSetBy = Automatic
+
+	column analyzed_directions
+		dataType: int64
+		formatString: 0
+		lineageTag: eee1ee8a-5cfc-4808-9899-d2de4f5f853c
+		summarizeBy: sum
+		sourceColumn: analyzed_directions
+
+		annotation SummarizationSetBy = Automatic
+
+	column nearest_route_distance_m
+		dataType: double
+		lineageTag: 12551961-0ec9-43c3-a5e2-0cb166d9f98f
+		summarizeBy: sum
+		sourceColumn: nearest_route_distance_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column farthest_route_distance_m
+		dataType: double
+		lineageTag: 9035730d-dacc-4755-984e-0f458f5132ae
+		summarizeBy: sum
+		sourceColumn: farthest_route_distance_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_route_distance_m
+		dataType: double
+		lineageTag: 9dd94674-6069-49c3-8df6-872cc1dc72a6
+		summarizeBy: sum
+		sourceColumn: avg_route_distance_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column proximity_category
+		dataType: string
+		lineageTag: ce2697a3-69c1-4567-bba4-f2788092f2df
+		summarizeBy: none
+		sourceColumn: proximity_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroid_lat
+		dataType: double
+		lineageTag: 3ff260ad-f902-4bba-bad2-391fab7fc546
+		summarizeBy: sum
+		sourceColumn: centroid_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column centroid_lon
+		dataType: double
+		lineageTag: 8aa3b9b8-a2d6-4056-b4f9-779b7e0195e9
+		summarizeBy: sum
+		sourceColumn: centroid_lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition vw_pbi_route_stop_proximity = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    vw_pbi_route_stop_proximity1 = reporting{[Name="vw_pbi_route_stop_proximity"]}[Data]
+				in
+				    vw_pbi_route_stop_proximity1
+
+	annotation PBI_ResultType = Table
+

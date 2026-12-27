@@ -1,0 +1,127 @@
+table dim_service
+	lineageTag: 49d5b6c0-830a-42b3-8535-73808f07fea3
+
+	column service_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 45dca178-731f-494f-9aaa-c022784ac45d
+		summarizeBy: none
+		sourceColumn: service_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_id
+		dataType: string
+		lineageTag: 555a4de6-6da0-4bd1-9244-277bdf0c2a89
+		summarizeBy: none
+		sourceColumn: service_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column monday
+		dataType: int64
+		formatString: 0
+		lineageTag: d7f96d92-3c7d-4cc5-a4ff-d9890e4e60ee
+		summarizeBy: sum
+		sourceColumn: monday
+
+		annotation SummarizationSetBy = Automatic
+
+	column tuesday
+		dataType: int64
+		formatString: 0
+		lineageTag: aa770f88-2de9-450a-8c19-b9f95163fb08
+		summarizeBy: sum
+		sourceColumn: tuesday
+
+		annotation SummarizationSetBy = Automatic
+
+	column wednesday
+		dataType: int64
+		formatString: 0
+		lineageTag: 3690c16c-02b1-49cc-aaaa-2bcacbfb63f6
+		summarizeBy: sum
+		sourceColumn: wednesday
+
+		annotation SummarizationSetBy = Automatic
+
+	column thursday
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bcbd77c-b01d-4579-bee0-8f6e18cacbaf
+		summarizeBy: sum
+		sourceColumn: thursday
+
+		annotation SummarizationSetBy = Automatic
+
+	column friday
+		dataType: int64
+		formatString: 0
+		lineageTag: 52a614de-6885-4163-82fa-417933ae3ec9
+		summarizeBy: sum
+		sourceColumn: friday
+
+		annotation SummarizationSetBy = Automatic
+
+	column saturday
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e77fd34-92a9-4599-b4a3-aecf64699028
+		summarizeBy: sum
+		sourceColumn: saturday
+
+		annotation SummarizationSetBy = Automatic
+
+	column sunday
+		dataType: int64
+		formatString: 0
+		lineageTag: 3069a8a8-5ffb-485e-9004-bc7859e59bf6
+		summarizeBy: sum
+		sourceColumn: sunday
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9458be6-5781-4fe2-b878-607fe6c6c6e9
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: edf40e0d-4324-44da-85cc-af4414d439db
+			defaultHierarchy: LocalDateTable_07c60ef2-6989-47f9-be92-778c15cdfac0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 67df90a6-c7cf-4313-840f-d6010d0d0590
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 39388efb-13ed-404e-8dfc-94f1c96acb05
+			defaultHierarchy: LocalDateTable_64b5b756-3601-4532-a358-019179398d35.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_service = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    dim_service1 = warehouse{[Name="dim_service"]}[Data]
+				in
+				    dim_service1
+
+	annotation PBI_ResultType = Table
+

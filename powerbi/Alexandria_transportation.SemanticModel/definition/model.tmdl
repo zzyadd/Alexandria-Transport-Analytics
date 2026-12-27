@@ -1,0 +1,65 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errors in queries that were loaded on 12/18/2026 12:38:55 AM.
+queryGroup 'Query Errors - 12/18/2026 12:38:55 AM'
+
+	annotation PBI_QueryGroupOrder = 0
+
+/// Errors in queries that were loaded on 12/18/2026 2:35:40 AM.
+queryGroup 'Query Errors - 12/18/2026 2:35:40 AM'
+
+	annotation PBI_QueryGroupOrder = 1
+
+/// Errors in queries that were loaded on 12/18/2026 2:44:49 AM.
+queryGroup 'Query Errors - 12/18/2026 2:44:49 AM'
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["v_network_overview","v_frequency_matching_quality","v_gtfs_frequency","v_observed_frequency_daily","v_route_analysis","v_stop_analysis","v_geographic_coverage (2)","v_geographic_coverage_map (2)","v_route_stop_proximity (2)","Errors in v_geographic_coverage (2)","Errors in v_geographic_coverage_map (2)","Errors in v_route_stop_proximity (2)","vw_pbi_route_stop_proximity","vw_pbi_geographic_coverage","dim_agency","dim_date","dim_route","dim_service","dim_stop","dim_terminal","dim_trip","fact_gtfs_frequency","fact_observed_frequency","fact_route_shape","fact_route_stop","Errors in dim_stop","Errors in dim_terminal","Errors in fact_observed_frequency","Errors in fact_route_shape","vw_pbi_dim_stop","vw_pbi_dim_terminal","vw_pbi_fact_route_shape","vw_pbi_fact_observed_frequency","Errors in dim_stop (2)","Errors in dim_terminal (2)","Errors in fact_observed_frequency (2)","Errors in fact_route_shape (2)"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table v_network_overview
+ref table v_frequency_matching_quality
+ref table v_gtfs_frequency
+ref table v_observed_frequency_daily
+ref table DateTableTemplate_9d6a5137-6e28-4810-8309-a254a8f7305d
+ref table LocalDateTable_d9d472b4-c084-4dbc-b63e-beb6532fd078
+ref table v_route_analysis
+ref table v_stop_analysis
+ref table vw_pbi_route_stop_proximity
+ref table vw_pbi_geographic_coverage
+ref table dim_agency
+ref table dim_date
+ref table LocalDateTable_6f898a17-3e6e-4586-a9cc-90ce51dd47f3
+ref table dim_route
+ref table dim_service
+ref table LocalDateTable_07c60ef2-6989-47f9-be92-778c15cdfac0
+ref table LocalDateTable_64b5b756-3601-4532-a358-019179398d35
+ref table dim_stop
+ref table dim_terminal
+ref table dim_trip
+ref table fact_gtfs_frequency
+ref table fact_observed_frequency
+ref table LocalDateTable_058128b8-dde0-4c7a-bd1e-002cf4b48c3e
+ref table LocalDateTable_cf639037-e251-476a-aba6-b0400dcc217a
+ref table fact_route_shape
+ref table fact_route_stop
+ref table vw_pbi_dim_stop
+ref table vw_pbi_dim_terminal
+ref table vw_pbi_fact_route_shape
+ref table vw_pbi_fact_observed_frequency
+ref table LocalDateTable_bfbb3cb0-0ef0-4ad2-b9db-5bfd6a51383d
+ref table LocalDateTable_dfcfcdff-7e9f-4b36-bcfa-5f8d51fd5d7f
+
+ref cultureInfo en-US
+

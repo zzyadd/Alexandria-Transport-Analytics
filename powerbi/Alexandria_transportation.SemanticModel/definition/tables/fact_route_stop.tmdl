@@ -1,0 +1,60 @@
+table fact_route_stop
+	lineageTag: 27e402c0-0870-4d49-918f-1d7aa74d5aaf
+
+	column route_stop_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e4f88397-6622-4e43-b6f3-c49a95aa5f5f
+		summarizeBy: sum
+		sourceColumn: route_stop_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 03cf91db-a819-4a65-8601-3777b498ed34
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column stop_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a8915f8-c336-4d84-8e90-e51cebf23f43
+		summarizeBy: none
+		sourceColumn: stop_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a01db8f4-264c-4406-99c8-e33f7077fa9e
+		summarizeBy: sum
+		sourceColumn: direction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stop_sequence
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd9e479-58e5-4c22-b4cb-5c5f45e2f300
+		summarizeBy: sum
+		sourceColumn: stop_sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_route_stop = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    fact_route_stop1 = warehouse{[Name="fact_route_stop"]}[Data]
+				in
+				    fact_route_stop1
+
+	annotation PBI_ResultType = Table
+

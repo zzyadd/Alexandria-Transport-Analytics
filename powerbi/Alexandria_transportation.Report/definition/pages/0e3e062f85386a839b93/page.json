@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0e3e062f85386a839b93",
+  "displayName": "Service Frequency",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

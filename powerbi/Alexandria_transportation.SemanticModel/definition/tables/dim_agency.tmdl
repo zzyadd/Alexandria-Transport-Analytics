@@ -1,0 +1,181 @@
+table dim_agency
+	lineageTag: d422922d-d7a1-49a6-b4d7-3be46acc6348
+
+	measure 'Avg Route Length (km)' =
+			
+			AVERAGE(fact_route_shape[length_km])
+		lineageTag: 6591159f-8295-41aa-b330-bdb0f0d1663a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Routes Analyzed' =
+			
+			DISTINCTCOUNT(dim_route[route_key])
+		formatString: 0
+		lineageTag: a3647a09-72b1-454c-9e67-9b1b88ef1208
+
+	measure 'Route-Stop Links' =
+			
+			COUNTROWS(fact_route_stop)
+		formatString: 0
+		lineageTag: 0fe8df20-1542-46b9-b371-ecc15615d5d6
+
+	measure 'Avg Stops per Route' =
+			
+			DIVIDE(
+			    [Route-Stop Links],
+			    [Routes Analyzed]
+			)
+		lineageTag: abd8244b-f43c-45e5-9067-9382a6194b0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GTFS Trips' =
+			
+			DISTINCTCOUNT(dim_trip[trip_key])
+		formatString: 0
+		lineageTag: 75f3df5e-3d85-47c7-8fd9-83e1cc65446e
+
+	measure 'Route Avg Headway (min)' =
+			
+			DIVIDE(
+			    AVERAGE(fact_gtfs_frequency[headway_secs]),
+			    60
+			)
+		lineageTag: 6c2a2019-cab0-4179-9a45-2974ecd2c5aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GTFS Records' =
+			
+			COUNTROWS(fact_gtfs_frequency)
+		formatString: 0
+		lineageTag: 2c2624cc-7c27-4f69-a454-d55ee2fd6f8b
+
+	measure 'GTFS Avg Headway (min)' =
+			
+			DIVIDE(
+			    AVERAGE(fact_gtfs_frequency[headway_secs]),
+			    60
+			)
+		lineageTag: d30ad14a-0d31-434c-b8b7-be5ed1855299
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Min GTFS Headway (min)' =
+			
+			DIVIDE(
+			    MIN(fact_gtfs_frequency[headway_secs]),
+			    60
+			)
+		lineageTag: 1e230f51-2956-4aea-b756-87c872806687
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max GTFS Headway (min)' =
+			
+			DIVIDE(
+			    MAX(fact_gtfs_frequency[headway_secs]),
+			    60
+			)
+		lineageTag: 4d5b70aa-f593-480c-8910-c453ef8ddbee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Observed Records' =
+			
+			COUNTROWS(fact_observed_frequency)
+		formatString: 0
+		lineageTag: 0b9bf365-364b-48b4-9880-3013e9971c54
+
+	measure 'Observed Avg Headway (min)' =
+			
+			DIVIDE(
+			    AVERAGE(fact_observed_frequency[avg_headway_sec]),
+			    60
+			)
+		lineageTag: bbaaed27-7873-4d4a-855f-7b1c0686f109
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Observation Days' =
+			
+			DISTINCTCOUNT(dim_date[date_key])
+		formatString: 0
+		lineageTag: 19d142cf-85f7-4038-83fe-1cf934854feb
+
+	measure 'Daily Observed Headway (min)' =
+			
+			DIVIDE(
+			    AVERAGE(fact_observed_frequency[avg_headway_sec]),
+			    60
+			)
+		lineageTag: 1a3aa88e-ddf7-4dcd-a745-6e0b4e26ffa1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stop Connections' =
+			
+			COUNTROWS(fact_route_stop)
+		formatString: 0
+		lineageTag: 1db638d3-bbbf-4667-9dc4-980ee8883111
+
+	measure 'Routes per Stop' =
+			
+			DISTINCTCOUNT(fact_route_stop[route_key])
+		formatString: 0
+		lineageTag: 6de1b585-4463-47d7-bee0-83511f60b043
+
+	column agency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e937dba1-7540-450d-82c4-b2e83a404c6e
+		summarizeBy: none
+		sourceColumn: agency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_id
+		dataType: string
+		lineageTag: 73582d53-96db-427c-b7cf-de0b95d0637e
+		summarizeBy: none
+		sourceColumn: agency_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_name
+		dataType: string
+		lineageTag: 64445b6e-55a9-44af-b42b-4232c4a984ce
+		summarizeBy: none
+		sourceColumn: agency_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_url
+		dataType: string
+		lineageTag: e5cdae05-ac3e-41c4-bb82-420115615fb1
+		summarizeBy: none
+		sourceColumn: agency_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_timezone
+		dataType: string
+		lineageTag: 7c666c10-53d8-4b13-8b8e-74ed7f87117d
+		summarizeBy: none
+		sourceColumn: agency_timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_agency = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    dim_agency1 = warehouse{[Name="dim_agency"]}[Data]
+				in
+				    dim_agency1
+
+	annotation PBI_ResultType = Table
+

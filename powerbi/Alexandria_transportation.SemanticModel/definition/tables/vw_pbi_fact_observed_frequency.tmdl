@@ -1,0 +1,172 @@
+table vw_pbi_fact_observed_frequency
+	lineageTag: f032dfe7-09ac-48bd-8e7e-203588fa0bb0
+
+	column observed_frequency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aabbee3-9f99-4459-847f-db2fdf5d86df
+		summarizeBy: sum
+		sourceColumn: observed_frequency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_gid
+		dataType: string
+		lineageTag: ee7261f7-918c-4b83-94b6-ccdb0dac4317
+		summarizeBy: none
+		sourceColumn: source_gid
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_trip_id
+		dataType: string
+		lineageTag: c6e104b2-93ba-4c87-8031-3ac32affb5de
+		summarizeBy: none
+		sourceColumn: observed_trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f1166bad-c7fe-4c67-a7db-465f4c005127
+		summarizeBy: sum
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_status
+		dataType: string
+		lineageTag: d369b706-a991-4482-84b0-8e7e37a97da0
+		summarizeBy: none
+		sourceColumn: match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column candidate_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 797e454d-8d0a-444c-86d6-2b9de2b3ea53
+		summarizeBy: sum
+		sourceColumn: candidate_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 99cda28d-777b-4494-9aaa-b1bec2ab863b
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6ee22d07-3dd4-4f9b-b13d-96852708f61f
+		summarizeBy: none
+		sourceColumn: observed_at
+
+		variation Variation
+			isDefault
+			relationship: cff36c41-fcf2-48cc-a747-ebc5feb71d11
+			defaultHierarchy: LocalDateTable_bfbb3cb0-0ef0-4ad2-b9db-5bfd6a51383d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cc33948b-f13d-419b-b19c-fda084df0f09
+		summarizeBy: none
+		sourceColumn: finished_at
+
+		variation Variation
+			isDefault
+			relationship: 2839c93b-4931-4683-876e-9a726e4a128b
+			defaultHierarchy: LocalDateTable_dfcfcdff-7e9f-4b36-bcfa-5f8d51fd5d7f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin
+		dataType: string
+		lineageTag: 619c701b-53d3-41f9-8f6b-fdf0bc8629ad
+		summarizeBy: none
+		sourceColumn: origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination
+		dataType: string
+		lineageTag: 955f9641-215e-49e4-ab9f-f76550b3d1c6
+		summarizeBy: none
+		sourceColumn: destination
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_duration
+		dataType: double
+		lineageTag: 255f14ce-8b5b-4665-9cb2-570a6b6fbf3f
+		summarizeBy: sum
+		sourceColumn: observation_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column agency
+		dataType: string
+		lineageTag: 9fb90bdd-884e-4f18-b595-41f529ba64f0
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column observations_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 23004cae-0164-4320-9082-8763c8d24cba
+		summarizeBy: sum
+		sourceColumn: observations_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_headway_sec
+		dataType: double
+		lineageTag: dc7ec16a-dfc0-49ed-bad3-b9278a16c386
+		summarizeBy: sum
+		sourceColumn: avg_headway_sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geom_wkt
+		dataType: string
+		lineageTag: e2c98195-e414-44f8-99ae-d9d247910fd2
+		summarizeBy: none
+		sourceColumn: geom_wkt
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a64186-29e7-45c9-9c95-2ca9182d4d32
+		summarizeBy: sum
+		sourceColumn: observed_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_pbi_fact_observed_frequency = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    vw_pbi_fact_observed_frequency1 = reporting{[Name="vw_pbi_fact_observed_frequency"]}[Data]
+				in
+				    vw_pbi_fact_observed_frequency1
+
+	annotation PBI_ResultType = Table
+

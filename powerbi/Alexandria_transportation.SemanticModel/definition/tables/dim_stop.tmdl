@@ -1,0 +1,127 @@
+table dim_stop
+	lineageTag: 52fae75b-4774-40c2-9633-cc7905385c3c
+
+	column stop_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0360ba7d-c20d-4211-80b6-f799b55e6e7b
+		summarizeBy: none
+		sourceColumn: stop_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column stop_id
+		dataType: string
+		lineageTag: 97388c2d-94bb-4b09-9151-828eed072413
+		summarizeBy: none
+		sourceColumn: stop_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stop_name
+		dataType: string
+		lineageTag: a1554aee-2b3d-4fb8-bc14-2bd2bafa58ad
+		summarizeBy: none
+		sourceColumn: stop_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stop_lat
+		dataType: double
+		lineageTag: efe9c16b-2ceb-4661-9f83-8d4e112c7002
+		summarizeBy: none
+		sourceColumn: stop_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stop_lon
+		dataType: double
+		lineageTag: b21aaf6f-d5ca-4f19-904a-98ebe8e72b28
+		summarizeBy: none
+		sourceColumn: stop_lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geom
+		dataType: string
+		lineageTag: 552d7d06-ae22-4199-ba18-ad785f8b99bc
+		summarizeBy: none
+		sourceColumn: geom
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_stop_gid
+		dataType: string
+		lineageTag: 3e0ef3ba-4a59-4ee6-9dc8-5a29c6800da1
+		summarizeBy: none
+		sourceColumn: geo_stop_gid
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_stop_name
+		dataType: string
+		lineageTag: 6b559822-88e5-47b5-b681-c76df7f9afd1
+		summarizeBy: none
+		sourceColumn: geo_stop_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_ar
+		dataType: string
+		lineageTag: 519dac11-1925-4f07-bbc8-69ae40328b0b
+		summarizeBy: none
+		sourceColumn: name_ar
+
+		annotation SummarizationSetBy = Automatic
+
+	column mapping_method
+		dataType: string
+		lineageTag: a240ef0f-5d58-49cb-b0d4-9e71cf8b90db
+		summarizeBy: none
+		sourceColumn: mapping_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column mapping_confidence
+		dataType: string
+		lineageTag: 3772618b-2cd1-4eb5-961b-17859c5b4b16
+		summarizeBy: none
+		sourceColumn: mapping_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column mapping_distance_m
+		dataType: double
+		lineageTag: 76d306a8-db7c-4026-b80b-e40c5d2d2328
+		summarizeBy: none
+		sourceColumn: mapping_distance_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mapping_reviewed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c50d3865-2208-49a4-bc1b-0c2bd89cf057
+		summarizeBy: none
+		sourceColumn: mapping_reviewed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stop = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    dim_stop1 = warehouse{[Name="dim_stop"]}[Data]
+				in
+				    dim_stop1
+
+	annotation PBI_ResultType = Table
+

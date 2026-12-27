@@ -42,3 +42,8 @@ Thumbs.db
 # Power BI Desktop temp/session files
 *.ses
 powerbi:memory:*
+
+# Power BI project local/cache files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json

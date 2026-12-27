@@ -1,0 +1,100 @@
+table v_gtfs_frequency
+	lineageTag: c5b1be2a-335e-4a7e-9f0a-72fe280d942e
+
+	column gtfs_frequency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 033c11e1-29cd-40f6-8dd0-b8bbd181cc68
+		summarizeBy: sum
+		sourceColumn: gtfs_frequency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_id
+		dataType: string
+		lineageTag: e38ea806-bf0c-45d8-8dfc-9175904e9ca3
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f0e8dff3-4e85-4fb7-9c1f-aa2c47e7ca5d
+		summarizeBy: sum
+		sourceColumn: direction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: 6fba7735-dd64-45b7-960a-87c78d443c38
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_short_name
+		dataType: string
+		lineageTag: 493183d8-e272-4bcb-9cbd-3b79e69449c0
+		summarizeBy: none
+		sourceColumn: route_short_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_long_name
+		dataType: string
+		lineageTag: 440aeb0d-011a-4224-96e1-56135bd4904d
+		summarizeBy: none
+		sourceColumn: route_long_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column headway_secs
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d5f51d1-d241-4eda-9f37-2083e31aa472
+		summarizeBy: sum
+		sourceColumn: headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+	column headway_minutes
+		dataType: double
+		lineageTag: ad5e6f34-b2b8-4236-931f-6d7a26f1b939
+		summarizeBy: sum
+		sourceColumn: headway_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column start_time
+		dataType: string
+		lineageTag: d4cb22f9-6351-4950-b83c-680a34fa84b3
+		summarizeBy: none
+		sourceColumn: start_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_time
+		dataType: string
+		lineageTag: 8c6cee26-2488-40ba-9f6c-7a191f43cbf1
+		summarizeBy: none
+		sourceColumn: end_time
+
+		annotation SummarizationSetBy = Automatic
+
+	partition v_gtfs_frequency = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    v_gtfs_frequency1 = reporting{[Name="v_gtfs_frequency"]}[Data]
+				in
+				    v_gtfs_frequency1
+
+	annotation PBI_ResultType = Table
+

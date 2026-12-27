@@ -1,0 +1,58 @@
+table fact_gtfs_frequency
+	lineageTag: efc09d26-3b0d-4376-a854-0ce4e98a0027
+
+	column gtfs_frequency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5896b452-a464-40b1-badc-72a2e8eb1dcf
+		summarizeBy: sum
+		sourceColumn: gtfs_frequency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ed65994-24e7-43ea-8cb2-7adbe5ac2a23
+		summarizeBy: none
+		sourceColumn: trip_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column headway_secs
+		dataType: int64
+		formatString: 0
+		lineageTag: 402330ef-679c-4116-9a24-14e713f8cf82
+		summarizeBy: sum
+		sourceColumn: headway_secs
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_time
+		dataType: string
+		lineageTag: 6acbe832-58b0-41af-8a45-2f3cc8835bab
+		summarizeBy: none
+		sourceColumn: start_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_time
+		dataType: string
+		lineageTag: 07d7f689-383f-48fe-9d7d-b83f09d41971
+		summarizeBy: none
+		sourceColumn: end_time
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_gtfs_frequency = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    fact_gtfs_frequency1 = warehouse{[Name="fact_gtfs_frequency"]}[Data]
+				in
+				    fact_gtfs_frequency1
+
+	annotation PBI_ResultType = Table
+

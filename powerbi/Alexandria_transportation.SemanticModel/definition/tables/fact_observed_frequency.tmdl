@@ -1,0 +1,172 @@
+table fact_observed_frequency
+	lineageTag: 033284f9-26fa-4357-b95a-e7e6ada7991a
+
+	column observed_frequency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dacc71c9-dbfa-4632-9244-69b876ee6d88
+		summarizeBy: sum
+		sourceColumn: observed_frequency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_gid
+		dataType: string
+		lineageTag: c1435ac4-0989-4143-857d-388c4edceffc
+		summarizeBy: none
+		sourceColumn: source_gid
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_trip_id
+		dataType: string
+		lineageTag: fcf008d4-43fc-44ed-9753-859003fa879e
+		summarizeBy: none
+		sourceColumn: observed_trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 82b90897-d3da-4b2e-8e8d-16a3fd145f79
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_status
+		dataType: string
+		lineageTag: 28c74991-f557-4b6c-968c-fcfaa515b9b0
+		summarizeBy: none
+		sourceColumn: match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column candidate_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 23e5dfdd-375d-4264-bd68-3b5ef978b858
+		summarizeBy: sum
+		sourceColumn: candidate_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 46737e41-9ec9-4020-a20e-d4e1e84530d8
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bd2ecccd-56fc-47a9-b787-255f16a66b91
+		summarizeBy: none
+		sourceColumn: observed_at
+
+		variation Variation
+			isDefault
+			relationship: d5a22419-59d9-4d4b-bda2-02699d1488b1
+			defaultHierarchy: LocalDateTable_058128b8-dde0-4c7a-bd1e-002cf4b48c3e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column finished_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fa4daf87-6bdb-415a-b9ce-ebb15823231c
+		summarizeBy: none
+		sourceColumn: finished_at
+
+		variation Variation
+			isDefault
+			relationship: 1eb8c609-b0ab-45f1-b0b5-9d5f46b10cd5
+			defaultHierarchy: LocalDateTable_cf639037-e251-476a-aba6-b0400dcc217a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin
+		dataType: string
+		lineageTag: fe8382c0-ded4-4f63-86af-2b54e7fc8667
+		summarizeBy: none
+		sourceColumn: origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination
+		dataType: string
+		lineageTag: b3c13ecc-69f4-4950-ae8a-74948a5c3eb5
+		summarizeBy: none
+		sourceColumn: destination
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_duration
+		dataType: double
+		lineageTag: 7719a99f-1b10-4409-a35a-705664221f56
+		summarizeBy: sum
+		sourceColumn: observation_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column agency
+		dataType: string
+		lineageTag: e2182789-4ce0-4191-a59e-f307c315bdb2
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column observations_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ea015a35-5f22-40a9-9932-c4fbbcc2c75e
+		summarizeBy: sum
+		sourceColumn: observations_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_headway_sec
+		dataType: double
+		lineageTag: c2acc45f-4276-4572-9ba0-8e5705b994dc
+		summarizeBy: sum
+		sourceColumn: avg_headway_sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geom
+		dataType: string
+		lineageTag: c3f1f6f8-3a4b-4261-88cc-522bb3887232
+		summarizeBy: none
+		sourceColumn: geom
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d384e40d-bc43-4f88-bf57-aed37d5e699f
+		summarizeBy: none
+		sourceColumn: observed_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_observed_frequency = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    fact_observed_frequency1 = warehouse{[Name="fact_observed_frequency"]}[Data]
+				in
+				    fact_observed_frequency1
+
+	annotation PBI_ResultType = Table
+

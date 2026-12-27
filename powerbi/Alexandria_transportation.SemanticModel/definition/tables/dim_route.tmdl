@@ -1,0 +1,84 @@
+table dim_route
+	lineageTag: f4999cad-c80f-46ed-a9ea-5ef73a9b9e94
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f5c29321-3de5-407e-ac2c-247be9fbf449
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: edf8bcde-e93c-4923-9717-2ec90cdffda6
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a18b324a-3d21-42c4-9137-a97d7d835576
+		summarizeBy: none
+		sourceColumn: agency_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_short_name
+		dataType: string
+		lineageTag: 4dfc3acb-bf78-449f-b5a3-191816e05ff6
+		summarizeBy: none
+		sourceColumn: route_short_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_long_name
+		dataType: string
+		lineageTag: 03d5b955-2337-4755-8a96-e1958c1e0e27
+		summarizeBy: none
+		sourceColumn: route_long_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ea71b44-ecbd-4f39-a049-1ba80b0b1231
+		summarizeBy: sum
+		sourceColumn: route_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column continuous_pickup
+		dataType: int64
+		formatString: 0
+		lineageTag: de8efcd7-122d-43d5-81d7-a2850907dec0
+		summarizeBy: sum
+		sourceColumn: continuous_pickup
+
+		annotation SummarizationSetBy = Automatic
+
+	column continuous_drop_off
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ed7f855-ae9c-4397-8b6f-699371f396e7
+		summarizeBy: sum
+		sourceColumn: continuous_drop_off
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_route = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    warehouse = Source{[Schema="warehouse"]}[Data],
+				    dim_route1 = warehouse{[Name="dim_route"]}[Data]
+				in
+				    dim_route1
+
+	annotation PBI_ResultType = Table
+

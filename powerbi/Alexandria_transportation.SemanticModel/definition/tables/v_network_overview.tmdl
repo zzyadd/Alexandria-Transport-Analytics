@@ -1,0 +1,125 @@
+table v_network_overview
+	lineageTag: ac614d13-633a-404b-8de4-09f0397902ef
+
+	measure 'Total Routes' =
+			
+			MAX('v_network_overview'[total_routes])
+		formatString: 0
+		lineageTag: 073f5af4-f374-4848-b7ff-22afec3507cd
+
+	measure 'Total Stops' =
+			
+			MAX('v_network_overview'[total_stops])
+		formatString: 0
+		lineageTag: 842a1890-60cd-4213-bd9d-36e15413dea3
+
+	measure 'Total Terminals' =
+			
+			MAX('v_network_overview'[total_terminals])
+		formatString: 0
+		lineageTag: f43dc658-b60c-4562-b37c-f87c696abd5d
+
+	measure 'Total Trips' =
+			
+			MAX('v_network_overview'[total_trips])
+		formatString: 0
+		lineageTag: 4b2a4a03-56ff-427b-a96b-1efc70341bf0
+
+	measure 'Route-Stop Connections' =
+			
+			MAX('v_network_overview'[total_route_stop_connections])
+		formatString: 0
+		lineageTag: 7f070c56-5131-44a5-b883-cde43567561d
+
+	measure 'Total Route Directions' =
+			
+			MAX('v_network_overview'[total_route_directions])
+		formatString: 0
+		lineageTag: 97e37baa-07d8-4d7b-ab21-54d98c9a00c4
+
+	column total_routes
+		dataType: int64
+		formatString: 0
+		lineageTag: 284d8995-e111-4f3b-a232-0e2cbe04ea15
+		summarizeBy: sum
+		sourceColumn: total_routes
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_stops
+		dataType: int64
+		formatString: 0
+		lineageTag: 66b4516a-a6c6-48c6-be96-2697a93028ca
+		summarizeBy: sum
+		sourceColumn: total_stops
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_terminals
+		dataType: int64
+		formatString: 0
+		lineageTag: a0e1b8f8-f30c-45e2-8b74-4795bb7760b6
+		summarizeBy: sum
+		sourceColumn: total_terminals
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_trips
+		dataType: int64
+		formatString: 0
+		lineageTag: 2913ac48-5ed4-4b5d-bfa8-61aae96ea0f1
+		summarizeBy: sum
+		sourceColumn: total_trips
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_route_stop_connections
+		dataType: int64
+		formatString: 0
+		lineageTag: 3969520a-7ef2-4d75-975a-15043cdcd5ec
+		summarizeBy: sum
+		sourceColumn: total_route_stop_connections
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_route_directions
+		dataType: int64
+		formatString: 0
+		lineageTag: 06e4b5e5-b3ed-496a-aa97-b67e52aadd68
+		summarizeBy: sum
+		sourceColumn: total_route_directions
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_gtfs_frequency_records
+		dataType: int64
+		formatString: 0
+		lineageTag: a5d57a97-6afe-4732-8909-49ee3bf51415
+		summarizeBy: sum
+		sourceColumn: total_gtfs_frequency_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_observed_frequency_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 517b4620-7950-4c4b-930d-75c356c6100e
+		summarizeBy: sum
+		sourceColumn: total_observed_frequency_records
+
+		annotation SummarizationSetBy = Automatic
+
+	partition v_network_overview = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "alexandria_transport", [HierarchicalNavigation=true]),
+				    reporting = Source{[Schema="reporting"]}[Data],
+				    v_network_overview1 = reporting{[Name="v_network_overview"]}[Data]
+				in
+				    v_network_overview1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
