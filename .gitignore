@@ -38,3 +38,7 @@ Thumbs.db
 
 # Local tooling
 .agents/
+
+# Power BI Desktop temp/session files
+*.ses
+powerbi:memory:*
