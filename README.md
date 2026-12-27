@@ -53,6 +53,7 @@ connectivity, and how scheduled vs. observed service frequencies compare.
 | How do frequencies differ across routes? | `v_gtfs_frequency` vs `v_observed_frequency_daily`; Service Frequency page |
 | Where do routes pass with no recorded stops? | Coverage grid `coverage_category` = "Routes Without Stops" |
 | How reliable is observed→GTFS route matching? | `v_frequency_matching_quality`: 86 unique / 16 multiple / 19 no match |
+| Where do routes overlap / duplicate service? | `v_route_overlap_pairs` + `v_route_redundancy`; Service Redundancy page: 88/104 routes ≥80% shared stops |
 
 ## Architecture
 
@@ -61,7 +62,7 @@ Data Sources                Engineering               Storage                   
 ─────────────               ────────────              ───────                     ─────────
 CKAN portal (transport-     Python ETL                PostgreSQL + PostGIS        SQL analysis
 data.org)                   (Pandas/GeoAlchemy2)       ┌─────────────────────┐     Streamlit app
-├─ GTFS feed (ZIP)    ──►   src/download_transport.py │ gtfs      raw GTFS  │ ──►  app/ (6 pages)
+├─ GTFS feed (ZIP)    ──►   src/download_transport.py │ gtfs      raw GTFS  │ ──►  app/ (7 pages)
 ├─ Stops (GeoJSON)          src/extract.py            │ transport geo data  │     Power BI
 ├─ Bus Terminals            src/load_gtfs.py          │ analytics cleaned   │     (PBIP project,
 ├─ Processed Trips           src/load_geojson.py       ├─────────────────────┤      5 pages)
@@ -103,7 +104,7 @@ frequency records.
 │   ├── load_gtfs.py            GTFS CSV → gtfs schema
 │   ├── load_geojson.py         GeoJSON → transport schema
 │   └── *_inspect*/validate*    data profiling & FK checks
-├── sql/                  Ordered PostgreSQL scripts (01–19)
+├── sql/                  Ordered PostgreSQL scripts (01–20)
 │   ├── 01_create_tables.sql        schemas + raw tables + indexes
 │   ├── 02–07                     stop mapping, quality, analytics views
 │   ├── 08–11                     warehouse dims, facts + loaders
@@ -164,7 +165,7 @@ in numeric order (`sql/01` → `sql/19`).
    `ST_GeomFromGeoJSON`, SRID 4326).
 5. **Model** — `sql/02` builds `analytics.stop_mapping` (GTFS stop ↔
    GeoJSON stop); `sql/08–11` build the `warehouse` star schema.
-6. **Analyze** — `sql/14–19` create `reporting` views consumed by
+6. **Analyze** — `sql/14–20` create `reporting`/`analytics` views consumed by
    Streamlit and Power BI.
 
 ## Database Schemas
@@ -195,6 +196,7 @@ observation was linked to a route).
 | Network Hubs | Most-connected stops ranking + map |
 | Coverage Analysis | 1 km stop-density grid, 500 m buffers |
 | Data Quality | Integrity, duplicates, spatial validity, mapping audit |
+| Service Redundancy | Corridor overlap, shared-stop %, redundancy bands |
 
 ### Power BI — `powerbi/`
 

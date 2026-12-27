@@ -498,3 +498,43 @@ SELECT
 
 
 
+
+
+ROUTE_REDUNDANCY_QUERY = """
+SELECT
+    route_key,
+    route_short_name,
+    agency_name,
+    total_stops,
+    shared_stops,
+    pct_shared_stops,
+    redundancy_band
+FROM analytics.v_route_redundancy
+ORDER BY pct_shared_stops DESC, shared_stops DESC
+"""
+
+
+ROUTE_OVERLAP_PAIRS_QUERY = """
+SELECT
+    r1_name,
+    r2_name,
+    r1_agency,
+    r2_agency,
+    shared_stops,
+    r1_stops,
+    r2_stops,
+    containment,
+    jaccard
+FROM analytics.v_route_overlap_pairs
+ORDER BY shared_stops DESC, jaccard DESC
+LIMIT 25
+"""
+
+
+REDUNDANCY_BAND_COUNTS_QUERY = """
+SELECT
+    redundancy_band,
+    COUNT(*) AS routes
+FROM analytics.v_route_redundancy
+GROUP BY redundancy_band
+"""

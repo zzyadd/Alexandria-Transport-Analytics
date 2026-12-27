@@ -47,6 +47,23 @@ Every finding below states what the data supports — and what it does not.
 - Warehouse keeps `match_status` + `candidate_count` per record so
   consumers can filter conservatively.
 
+### 5. Service redundancy and corridor overlap
+
+Analysis in `sql/20_route_redundancy_analysis.sql` (views
+`analytics.v_route_overlap_pairs`, `analytics.v_route_redundancy`):
+
+- **1,533 route pairs** share at least one stop; **83 pairs** share
+  30+ stops; mean pairwise Jaccard similarity is **0.142**.
+- **88 of 104 routes (85%)** have ≥80% of their stops also served by
+  other routes; **59 routes have 100%** of their stops shared.
+- Highest-overlap pairs are microbus/minibus corridors overlapping
+  formal bus routes (e.g., Microbus ↔ Minibus 25 share 82 stops,
+  Jaccard 0.83; Bus 739 ↔ Minibus 20 reach 0.87).
+- Interpretation: heavy corridor duplication, typical where formal
+  and informal paratransit coexist. **Not** proof of wasted service —
+  schedules, directions, and fares may differ; stop-level sharing
+  ignores direction and time.
+
 ## Limitations (read before quoting any number)
 
 | # | Limitation | Impact |
@@ -57,6 +74,7 @@ Every finding below states what the data supports — and what it does not.
 | 4 | No ridership/passenger data | Demand, load, and equity-of-use unmeasurable |
 | 5 | No population or admin-boundary data | Coverage fairness cannot be concluded |
 | 6 | Stop mapping partially unreviewed | ~2% of stops unmapped; matches pending review |
+| 7 | Redundancy measured at stop level only | Ignores direction, schedule, and fare — overlap ≠ duplication |
 
 ## Reproducing the numbers
 
@@ -66,6 +84,9 @@ Every finding below states what the data supports — and what it does not.
   (see `STOP_MAPPING_*` queries in `app/utils/queries.py`).
 - Match quality: `reporting.v_frequency_matching_quality`.
 - Coverage grid: `reporting.v_geographic_coverage_map`.
+- Redundancy: `analytics.v_route_redundancy` +
+  `analytics.v_route_overlap_pairs` (`sql/20`), or the Streamlit
+  **Service Redundancy** page.
 
 ## Power BI Model Notes
 
