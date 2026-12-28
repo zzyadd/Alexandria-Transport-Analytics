@@ -10,7 +10,7 @@ Authoring MCP, or a rendered report are intentionally marked NEEDS REVIEW.
 | Structure | Visual definitions are discoverable | PASS | 41 visual definitions found |
 | Structure | TMDL files are present | PASS | 37 TMDL files found |
 | Model | Relationship cardinality | NEEDS REVIEW | Validate with Desktop/MCP |
-| Model | Filter direction | NEEDS REVIEW | Bidirectional frequency relationship requires review |
+| Model | Filter direction | PASS* | One-to-one `fact_gtfs_frequency` ↔ `dim_trip` relationship requires BothDirections in Power BI |
 | Model | Duplicate view dependencies | NEEDS REVIEW | Map `v_*`, `vw_pbi_*`, and `(2)` objects |
 | Model | DAX syntax and filter context | NEEDS REVIEW | Execute representative DAX queries |
 | Data | KPI reconciliation with SQL | NEEDS REVIEW | Compare every Executive Summary KPI |
@@ -31,3 +31,6 @@ Authoring MCP, or a rendered report are intentionally marked NEEDS REVIEW.
 
 The report is not final until all NEEDS REVIEW items have an executed result,
 an owner, and evidence such as a screenshot, DAX result, or SQL comparison.
+
+`PASS*` means the PBIP definition now satisfies the Power BI loader rule
+reported by Desktop; reopen the project to confirm the model loads cleanly.

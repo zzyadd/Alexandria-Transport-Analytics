@@ -51,6 +51,7 @@ relationship 6fedb64c-708b-4d2c-a8a4-ad1a99fa7f2b
 	annotation PBI_IsFromSource = FS
 
 relationship d282aa1a-8480-477a-94f9-f6bd8709cd31
+	crossFilteringBehavior: bothDirections
 	fromCardinality: one
 	fromColumn: fact_gtfs_frequency.trip_key
 	toColumn: dim_trip.trip_key
