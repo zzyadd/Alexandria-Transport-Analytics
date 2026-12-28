@@ -271,3 +271,11 @@ These are documented honestly — they bound every conclusion:
 
 - `docs/DATA_DICTIONARY.md` — tables, columns, grains, keys
 - `docs/FINDINGS.md` — business findings, limitations & model notes
+- `POWERBI_AGENT.md` — rules and workflow for Power BI Agentic authoring
+- `POWERBI_AUDIT.md` — repository-level Power BI audit
+- `powerbi/documentation/POWERBI_AUDIT.md` — detailed PBIP/TMDL audit
+- `powerbi/documentation/POWERBI_ARCHITECTURE.md` — report/model architecture
+- `powerbi/documentation/MEASURES_DICTIONARY.md` — measure meanings and QA rules
+- `powerbi/documentation/DATA_LIMITATIONS.md` — analytical limitations
+- `powerbi/design/DESIGN_SYSTEM.md` — visual tokens and component rules
+- `powerbi/tests/QA_REPORT.md` — executed and pending QA checks
