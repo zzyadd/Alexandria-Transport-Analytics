@@ -51,7 +51,6 @@ relationship 6fedb64c-708b-4d2c-a8a4-ad1a99fa7f2b
 	annotation PBI_IsFromSource = FS
 
 relationship d282aa1a-8480-477a-94f9-f6bd8709cd31
-	crossFilteringBehavior: bothDirections
 	fromCardinality: one
 	fromColumn: fact_gtfs_frequency.trip_key
 	toColumn: dim_trip.trip_key
@@ -97,7 +96,6 @@ relationship 2839c93b-4931-4683-876e-9a726e4a128b
 	joinOnDateBehavior: datePartOnly
 	fromColumn: vw_pbi_fact_observed_frequency.finished_at
 	toColumn: LocalDateTable_dfcfcdff-7e9f-4b36-bcfa-5f8d51fd5d7f.Date
-
 
 relationship 2432e33f-3a1f-4f0a-8026-a673f5dc6e44
 	fromColumn: v_route_analysis.route_key
