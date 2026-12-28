@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Observed frequency = 121 field observations recorded in Dec 2022 (45-min windows). Route matching is candidate-based: 86 unique / 16 multiple / 19 no match. Not a continuous schedule \u2014 do not read as current service levels.",
+                    "value": "Observed frequency = 121 field observations recorded in Dec 2022 (45-min windows). Route matching is candidate-based: 86 unique / 16 multiple / 19 no match. Not a continuous schedule — do not read as current service levels.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3961c706b095abe9d1a0",
   "position": {
-    "x": 640,
-    "y": 865,
+    "x": 630.08450704225345,
+    "y": 600.338028169014,
     "z": 9,
-    "height": 135,
-    "width": 630,
+    "height": 370.47887323943661,
+    "width": 619.26760563380276,
     "tabOrder": 9
   },
   "visual": {
@@ -59,7 +59,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                "Value": "'Dropdown'"
+                  "Value": "'Basic'"
                 }
               }
             }
@@ -68,7 +68,15 @@
       ],
       "general": [
         {
-          "properties": {}
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
         }
       ]
     },

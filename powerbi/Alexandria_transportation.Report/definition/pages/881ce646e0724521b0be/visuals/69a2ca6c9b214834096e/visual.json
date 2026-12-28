@@ -214,7 +214,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                "Value": "'Dropdown'"
+                  "Value": "'Dropdown'"
                 }
               }
             }

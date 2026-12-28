@@ -1,6 +1,6 @@
 ﻿# Power BI Audit
 
-Generated: 2026-12-28 02:30:46 +02:00
+Generated: 2026-12-28 02:37:35 +02:00
 
 ## Summary
 
